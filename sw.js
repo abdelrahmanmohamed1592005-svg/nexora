@@ -1,5 +1,5 @@
 // Offline shell: cache-first for static files, network for /api/*
-const V='nexora-v4',FILES=['/','/styles.css','/fx.css','/script.js','/fx.js','/guard.js','/theme.js','/platform-runtime.js','/studio.js','/circle.js','/favicon.svg'];
+const V='nexora-v5',FILES=['/','/styles.css','/fx.css','/script.js','/fx.js','/guard.js','/theme.js','/platform-runtime.js','/studio.js','/circle.js','/i18n.js','/favicon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

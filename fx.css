@@ -366,3 +366,23 @@ html, body { overflow-x: clip; }
 :root[data-theme="dark"] .st-live { background: hsl(158 50% 16%); color: hsl(158 64% 62%); }
 :root[data-theme="dark"] .st-internal { background: hsl(217 50% 20%); color: hsl(217 100% 75%); }
 :root[data-theme="dark"] .st-forming { background: hsl(45 40% 18%); color: hsl(45 100% 65%); }
+
+/* English / LTR */
+.lang-btn, #langBtn { font: inherit; font-weight: 800; font-size: .85rem; color: inherit; }
+.nav.on-dark:not(.scrolled) #langBtn { color: #fff; }
+html[dir="ltr"] body { text-align: left; }
+html[dir="ltr"] .nav-links a::after { transform-origin: left; }
+html[dir="ltr"] .gate-card:hover span { transform: translateX(6px); }
+html[dir="ltr"] .feature-row:hover { transform: translateX(6px); }
+html[dir="ltr"] .compare-col.trad.reveal { transform: translateX(-40px); }
+html[dir="ltr"] .compare-col.inno.reveal { transform: translateX(40px); }
+html[dir="ltr"] .compare-col.reveal.visible { transform: none; }
+html[dir="ltr"] .ticker-track { animation-name: tickLtr; }
+@keyframes tickLtr { to { transform: translateX(-50%); } }
+html[dir="ltr"] .fx-progress { transform-origin: left center; }
+html[dir="ltr"] .faq-item summary { text-align: left; }
+html[dir="ltr"] .section-alt::before { transform: scaleX(-1); }
+html[dir="ltr"] .nx { direction: ltr; text-align: left; }
+html[dir="ltr"] .nx th { text-align: left; }
+html[dir="ltr"] .reg-dialog, html[dir="ltr"] .pal { direction: ltr; }
+html[dir="ltr"] .str-n { inset-inline-end: 1rem; }

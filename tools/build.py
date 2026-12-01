@@ -260,6 +260,7 @@ def nav(cur):
   <div class="container nav-inner">
     <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
     <ul class="nav-links" id="navLinks">%s<li class="has-sub"><button type="button" class="more-btn%s" aria-haspopup="true">المزيد ▾</button><ul class="sub">%s</ul></li></ul>
+    <button class="theme-btn" id="langBtn" type="button" aria-label="Switch to English" title="English">EN</button>
     <button class="theme-btn" id="kBtn" aria-label="بحث سريع" title="بحث سريع (Ctrl+K)">🔎</button>
     <button class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الداكن" title="الوضع الداكن/الفاتح"><span class="ti-sun">☀️</span><span class="ti-moon">🌙</span></button>
     <a href="contact.html#contact" class="btn btn-primary nav-cta" data-intent="register">سجل الآن</a>
@@ -343,6 +344,7 @@ def doc(file, title, desc, body, scripts=(), ld=()):
 <script src="script.js"></script>
 <script src="platform-runtime.js"></script>
 <script src="fx.js"></script>
+<script src="i18n.js"></script>
 %(sc)s</body>
 </html>
 ''' % dict(t=title, d=desc, ld=ldx, nav=nav(file), body=body, foot=FOOT, dlg=DIALOGS, tail=TAIL, sc=sc)

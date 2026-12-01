@@ -25,7 +25,7 @@ function NxApp(root, cfg) {
   function rows(k) { return S.data[k] || (S.data[k] = []); }
   function today(off) { var d = new Date(); d.setDate(d.getDate() + (+off || 0)); return d.toISOString().slice(0, 10); }
   function num(v) { v = parseFloat(v); return isNaN(v) ? 0 : v; }
-  function fmt(n) { return Math.round(n).toLocaleString('ar-EG'); }
+  function fmt(n) { return Math.round(n).toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'ar-EG'); }
   function label(m) { return m.label || LIB[m.key].n; }
   function kpis() {
     var out = [];
@@ -45,7 +45,7 @@ function NxApp(root, cfg) {
     var w = 100 / Math.max(vals.length, 1);
     return '<svg viewBox="0 0 400 170" class="nx-chart" role="img" aria-label="عدد السجلات لكل وحدة">' + vals.map(function (v, i) {
       var h = v[1] / mx * 110, x = i * (400 / vals.length) + 14, bw = 400 / vals.length - 28;
-      return '<rect x="' + x + '" y="' + (130 - h) + '" width="' + bw + '" height="' + h + '" rx="6" fill="var(--a)" opacity=".85"><title>' + esc(v[0]) + ': ' + v[1] + '</title></rect><text x="' + (x + bw / 2) + '" y="' + (122 - h) + '" text-anchor="middle" font-size="11" fill="currentColor">' + v[1] + '</text><text x="' + (x + bw / 2) + '" y="150" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">' + esc(v[0].slice(0, 12)) + '</text>';
+      return '<rect x="' + x + '" y="' + (130 - h) + '" width="' + bw + '" height="' + h + '" rx="6" fill="var(--a)" opacity=".85"><title>' + esc(v[0]) + ': ' + v[1] + '</title></rect><text x="' + (x + bw / 2) + '" y="' + (122 - h) + '" text-anchor="middle" font-size="11" fill="currentColor">' + v[1] + '</text><text x="' + (x + bw / 2) + '" y="150" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">' + esc((typeof NXi18n !== 'undefined' ? NXi18n.t(v[0]) : v[0]).slice(0, 14)) + '</text>';
     }).join('') + '</svg>';
   }
   function dash() {

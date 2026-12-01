@@ -56,5 +56,11 @@
     if (window.NXopenReg) window.NXopenReg('platform', cfg.name, msg);
   });
   $('stReset').addEventListener('click', function () { setType(cfg.type); ui(); draw(); });
+  window.addEventListener('nx-lang', function (e) {
+    var I = window.NXi18n; if (!I) return;
+    var cur = TYPES[cfg.type];
+    if (cfg.name === cur.name || cfg.name === I.t(cur.name) || cfg.name === I.r(cur.name)) { cfg.name = e.detail === 'en' ? I.t(cur.name) : cur.name; }
+    ui(); draw();
+  });
   ui(); draw();
 })();
