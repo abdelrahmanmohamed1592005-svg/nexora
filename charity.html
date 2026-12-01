@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الجهات الخيرية والمستشفيات | Nexora</title>
+<meta name="description" content="منصات رقمية للمستشفيات والجمعيات: مستفيدون ومتبرعون ومخزون وشفافية وحماية بيانات.">
+<meta name="theme-color" content="#0a3fd1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="الجهات الخيرية والمستشفيات | Nexora">
+<meta property="og:description" content="منصات رقمية للمستشفيات والجمعيات: مستفيدون ومتبرعون ومخزون وشفافية وحماية بيانات.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/assets/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطّي إلى المحتوى</a>
+<div class="fx-progress" id="fxProgress" aria-hidden="true"></div>
+<div class="fx-cursor" id="fxCursor" aria-hidden="true"></div>
+<nav class="nav on-dark" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
+    <ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html" class="cur" aria-current="page">الخيرية والمستشفيات</a></li><li><a href="studio.html">Platform Studio</a></li><li><a href="academy.html">الأكاديمية</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="projects.html">المشاريع</a></li><li><a href="guard.html">Guard</a></li><li class="has-sub"><button type="button" class="more-btn" aria-haspopup="true">المزيد ▾</button><ul class="sub"><li><a href="community.html">المجتمع</a></li><li><a href="about.html">عن نيكسورا</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></li></ul>
+    <button class="theme-btn" id="kBtn" aria-label="بحث سريع" title="بحث سريع (Ctrl+K)">🔎</button>
+    <button class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الداكن" title="الوضع الداكن/الفاتح"><span class="ti-sun">☀️</span><span class="ti-moon">🌙</span></button>
+    <a href="contact.html#contact" class="btn btn-primary nav-cta" data-intent="register">سجل الآن</a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-controls="navLinks" aria-expanded="false">☰</button>
+  </div>
+</nav>
+<header class="hero page-hero" id="hero">
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="fx-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fx-grid" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-pill"><span class="live-dot"></span> للجهات الخيرية والمستشفيات</div>
+    <h1><span class="grad-text">رقمنة العمل الخيري والمستشفيات</span></h1>
+    <p class="hero-sub">منصة خاصة بجهتك لإدارة المستفيدين والمتبرعين والمواعيد والمخزون، بشفافية وحماية للبيانات.</p>
+    <div class="hero-ctas"><a href="studio.html?type=hospital" class="btn btn-gradient">جرّب منصة حية</a><a href="contact.html#contact" class="btn btn-outline" data-intent="charity">اطلب استشارة</a></div>
+  </div>
+</header>
+<main id="main">
+<section id="ch-why">
+  <div class="container">
+    <div class="sec-head reveal"><span class="badge-soft">للجهات الخيرية والمستشفيات</span><h2>لماذا الرقمنة <span class="grad-text">أهم للعمل الخيري؟</span></h2><p>كل جنيه يصل لمستحقه وكل مريض يُخدم بسرعة</p></div>
+    <div class="grid grid-3 str-grid">
+      <div class="card str reveal"><span class="str-n">01</span><h3>شفافية تبني الثقة</h3><p>لوحة عامة تعرض الوارد والمصروف بوضوح، فيزداد ثقة المتبرعين.</p></div>
+      <div class="card str reveal"><span class="str-n">02</span><h3>وقت أقل وأخطاء أقل</h3><p>بدلًا من الأوراق وجداول متفرقة: سجل واحد للمستفيدين والمتبرعين والمخزون.</p></div>
+      <div class="card str reveal"><span class="str-n">03</span><h3>حماية البيانات الحساسة</h3><p>بيانات المرضى والأسر المحتاجة تستحق حماية: صلاحيات، تدقيق، وتدريب العاملين على التصيد.</p></div>
+      <div class="card str reveal"><span class="str-n">04</span><h3>قياس الأثر</h3><p>مؤشرات توضّح كم أسرة استفادت وكم ساعة تطوع وأين ينفد المخزون.</p></div>
+      <div class="card str reveal"><span class="str-n">05</span><h3>تكلفة تناسب غير الربحي</h3><p>نستهدف أسعارًا مخفضة أو مجانية حسب الحالة، وتُحدَّد بالاتفاق.</p></div>
+      <div class="card str reveal"><span class="str-n">06</span><h3>منصة تخصّ جهتك</h3><p>كل جمعية ومستشفى بمنصتها الخاصة بدل نظام عام لا يناسبها.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="ch-who">
+  <div class="container">
+    <div class="sec-head reveal"><h2>من <span class="grad-text">نخدم؟</span></h2><p>من المستشفى الكبير إلى المبادرة الصغيرة</p></div>
+    <div class="funding-sources reveal"><span>🏥 مستشفيات عامة وخاصة</span><span>🏥 مستشفيات خيرية وأورام وأطفال</span><span>🤲 جمعيات أهلية</span><span>🍲 بنوك طعام وكساء</span><span>👶 دور أيتام ورعاية مسنين</span><span>♿ مراكز ذوي الإعاقة</span><span>🏛️ مؤسسات مانحة وCSR</span><span>🌱 مبادرات وحملات شبابية</span></div>
+  </div>
+</section>
+
+<section id="ch-hospitals">
+  <div class="container">
+    <div class="sec-head reveal"><h2>منصة <span class="grad-text">المستشفى</span></h2><p>وحدات مصممة لتشغيل المستشفيات والعيادات</p></div><div class="grid grid-3"><div class="card pillar reveal"><div class="icon-tile tile-blue">📅</div><h3>المواعيد والمرضى</h3><p>حجز المواعيد وطوابير الانتظار وحالة كل موعد.</p><span class="p-status st-internal">حسب الطلب</span></div><div class="card pillar reveal"><div class="icon-tile tile-emerald">💊</div><h3>مخزون الأدوية والمستلزمات</h3><p>تنبيه فوري عند الوصول لحد الطلب لتجنّب النفاد.</p><span class="p-status st-live">● مبني</span></div><div class="card pillar reveal"><div class="icon-tile tile-orange">🧑‍⚕️</div><h3>الكوادر والمهام</h3><p>إدارة الأطباء والتمريض والجداول والمهام اليومية.</p><span class="p-status st-internal">حسب الطلب</span></div><div class="card pillar reveal"><div class="icon-tile tile-blue">💝</div><h3>تبرعات المستشفى الخيري</h3><p>تتبع التبرعات النقدية والعينية وربطها بالحالات.</p><span class="p-status st-live">● مبني</span></div><div class="card pillar reveal"><div class="icon-tile tile-emerald">📊</div><h3>لوحات مؤشرات للإدارة</h3><p>مؤشرات تشغيلية فورية لاتخاذ القرار.</p><span class="p-status st-live">● مبني</span></div><div class="card pillar reveal"><div class="icon-tile tile-orange">🔐</div><h3>حماية بيانات المرضى</h3><p>صلاحيات وتدقيق وتدريب الفريق على التصيد.</p><span class="p-status st-internal">حسب الطلب</span></div></div>
+    <p class="legal">ملاحظة: «مبني» تعني أن الوحدة موجودة في محرك المنصات ويمكن تجربتها في Studio. أما التشغيل الفعلي بسجلات مرضى حقيقية فيتطلب مراجعة قانونية وأمنية وفق اللوائح قبل الإطلاق.</p>
+  </div>
+</section>
+
+<section class="section-alt" id="ch-charities">
+  <div class="container">
+    <div class="sec-head reveal"><h2>منصة <span class="grad-text">الجمعية</span></h2><p>من أول تبرع إلى آخر مستفيد</p></div><div class="grid grid-3"><div class="card pillar reveal"><div class="icon-tile tile-emerald">🤲</div><h3>المستفيدون والحالات</h3><p>سجل منظم بالأولوية والاحتياج وتنبيه الحالات العاجلة.</p><span class="p-status st-live">● مبني</span></div><div class="card pillar reveal"><div class="icon-tile tile-blue">💝</div><h3>المتبرعون والحملات</h3><p>تبرعات نقدية وعينية وربطها بالحملات.</p><span class="p-status st-live">● مبني</span></div><div class="card pillar reveal"><div class="icon-tile tile-orange">🙌</div><h3>المتطوعون</h3><p>تسجيل المتطوعين وحساب ساعاتهم.</p><span class="p-status st-live">● مبني</span></div><div class="card pillar reveal"><div class="icon-tile tile-emerald">📦</div><h3>مخازن العينيات</h3><p>متابعة ما يدخل ويخرج من مخازن الجمعية.</p><span class="p-status st-live">● مبني</span></div><div class="card pillar reveal"><div class="icon-tile tile-blue">🔎</div><h3>لوحة شفافية عامة</h3><p>صفحة عامة تعرض الوارد والمصروف للمتبرعين.</p><span class="p-status st-forming">هدف</span></div><div class="card pillar reveal"><div class="icon-tile tile-orange">🌐</div><h3>موقع وصفحات حملات</h3><p>موقع رسمي للجمعية وصفحات لكل حملة.</p><span class="p-status st-internal">حسب الطلب</span></div></div>
+    <div style="text-align:center;margin-top:1.8rem"><a href="studio.html?type=charity" class="btn btn-primary">جرّب منصة جمعية حية في Studio ←</a></div>
+  </div>
+</section>
+
+<section id="ch-assistive">
+  <div class="container">
+    <div class="sec-head reveal"><h2>تكنولوجيا <span class="grad-text">لذوي الإعاقة</span></h2><p>جزء أصيل من رسالتنا</p></div>
+    <div class="split">
+      <div>
+        <div class="feature-row reveal"><div class="icon-tile tile-blue">💍</div><div><h4>خاتم سليمان 2.0 (قيد التطوير)</h4><p>جهاز نعمل على تطويره لمساعدة ذوي الإعاقة على التواصل والتحكم بالأجهزة.</p></div></div>
+        <div class="feature-row reveal"><div class="icon-tile tile-emerald">🏥</div><div><h4>ربطه بالمستشفيات والمراكز</h4><p>هدفنا إتاحته عبر الجهات الخيرية ومراكز التأهيل لمن يحتاجه.</p></div></div>
+        <a href="initiatives.html#tech-all" class="btn btn-outline" style="margin-top:.6rem">اعرف المزيد</a>
+      </div>
+      <div class="card reveal"><h3>ما يلزم لإطلاقه</h3><p>شراكات مع جهات خيرية ومستشفيات، ورعاة يدعمون التصنيع والتوزيع. هذا بالضبط مكان رجال الأعمال في المعادلة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="ch-finder">
+  <div class="container">
+    <div class="sec-head reveal"><span class="badge-soft">أداة سريعة</span><h2>ماذا تحتاج <span class="grad-text">جهتك؟</span></h2><p>اختر ما يناسبك ونقترح لك الحل، ثم اطلب استشارة</p></div>
+    <div class="card finder reveal" data-finder="charity">
+      <div class="finder-grid">
+        <label><input type="checkbox" data-rec="منصة خاصة بجهتي عبر Platform Studio"> أريد منصة خاصة بجهتي</label>
+        <label><input type="checkbox" data-rec="موقع وصفحات حملات تبرع"> أريد موقعًا وحملات تبرع</label>
+        <label><input type="checkbox" data-rec="إدارة المستفيدين والمتبرعين مع لوحة شفافية"> أريد إدارة المستفيدين والمتبرعين</label>
+        <label><input type="checkbox" data-rec="حماية بيانات المرضى والمتبرعين وتدريب العاملين"> أريد حماية البيانات الحساسة</label>
+        <label><input type="checkbox" data-rec="مواعيد ومخزون أدوية وإدارة كوادر للمستشفى"> أنا مستشفى وأريد نظام مواعيد ومخزون</label>
+        <label><input type="checkbox" data-rec="إدارة المتطوعين وتتبع ساعاتهم"> أريد إدارة المتطوعين</label>
+      </div>
+      <div class="finder-out"></div>
+      <button class="btn btn-primary finder-go" type="button">اطلب استشارة بهذه الاحتياجات</button>
+    </div>
+  </div>
+</section>
+
+<section id="sponsor">
+  <div class="container">
+    <div class="card sponsor reveal">
+      <h3>🤝 رجال الأعمال + العمل الخيري = أثر مضاعف</h3>
+      <p>هل أنت صاحب عمل وتريد دعم جهة خيرية أو مستشفى؟ يمكنك رعاية تكلفة المنصة بالكامل أو جزء منها، وتصلك تقارير الأثر.</p>
+      <div class="hero-ctas" style="margin:1rem 0 0;justify-content:flex-start"><a class="btn btn-primary" href="contact.html#contact" data-intent="sponsor">ارعَ رقمنة جهة خيرية</a><a class="btn btn-outline" href="business.html">حلول رجال الأعمال</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container reveal">
+    <h2>ابدأ مشروعك أو مبادرتك معنا</h2>
+    <p>أخبرنا عن نشاطك أو جهتك وسنقترح عليك المنصة المناسبة.</p>
+    <div class="hero-ctas" style="margin-bottom:0">
+      <a href="studio.html" class="btn btn-gradient">ابنِ منصتك في Studio</a>
+      <a href="contact.html#contact" class="btn btn-outline" data-intent="business">تحدث إلى فريقنا</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
+        <p>من الصفر إلى القمة... كل بيزنس وكل جهة خيرية لها منصتها الخاصة.</p>
+        <h4>اشترك في نشرتنا</h4>
+        <form class="newsletter" id="newsForm"><input type="email" name="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required maxlength="160"><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn-primary btn-sm" type="submit">اشترك</button></form>
+      </div>
+      <div><h4>للأعمال والخير</h4><ul><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html">الخيرية والمستشفيات</a></li><li><a href="studio.html">Platform Studio</a></li><li><a href="guard.html">Nexora Guard</a></li></ul></div>
+      <div><h4>البرامج</h4><ul><li><a href="academy.html">الأكاديمية</a></li><li><a href="academy.html#scholarship">المنحة</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="community.html">الفعاليات</a></li></ul></div>
+      <div><h4>عن نيكسورا</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="projects.html">مشاريعنا</a></li><li><a href="about.html#partners">الشراكات</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr">2026</span> Nexora. جميع الحقوق محفوظة. · صُنع بـ ❤️ في مصر</span></div>
+  </div>
+</footer>
+<dialog class="pal" id="pal" aria-label="بحث سريع"><input id="palIn" type="text" placeholder="اذهب إلى قسم... (مثال: Guard، المنحة، التوظيف)" autocomplete="off"><ul id="palList"></ul><div class="pal-hint">↑↓ للتنقل · Enter للذهاب · Esc للإغلاق</div></dialog>
+
+<button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="reg-dialog" id="regDialog" aria-labelledby="regTitle">
+  <form method="dialog" id="regForm" novalidate>
+    <button class="reg-x" value="cancel" aria-label="إغلاق" type="button" id="regX">✕</button>
+    <h3 id="regTitle">سجّل اهتمامك</h3>
+    <p id="regSub" class="reg-sub">اترك بياناتك وسنتواصل معك.</p>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="type" value="register"><input type="hidden" name="intent" id="regIntent">
+    <div class="field"><label for="rName">الاسم</label><input class="input" id="rName" name="name" required maxlength="100" autocomplete="name"></div>
+    <div class="field"><label for="rEmail">البريد الإلكتروني</label><input class="input" id="rEmail" type="email" name="email" required maxlength="160" autocomplete="email" dir="ltr"></div>
+    <div class="field"><label for="rPhone">رقم الهاتف (اختياري)</label><input class="input" id="rPhone" type="tel" name="phone" maxlength="30" autocomplete="tel" dir="ltr"></div>
+    <div class="field"><label for="rMsg">ملاحظات (اختياري)</label><textarea class="input" id="rMsg" name="message" maxlength="1000"></textarea></div>
+    <button type="submit" class="btn btn-primary btn-block" id="regSubmit">إرسال</button>
+    <div class="form-success" id="regOut" role="status" aria-live="polite"></div>
+  </form>
+</dialog>
+<script src="script.js"></script>
+<script src="platform-runtime.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>

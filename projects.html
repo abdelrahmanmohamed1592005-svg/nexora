@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشاريعنا | Nexora</title>
+<meta name="description" content="مشاريع بُنيت فعلًا: مواقع وأنظمة، ومنصة قرار قيد التطوير.">
+<meta name="theme-color" content="#0a3fd1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مشاريعنا | Nexora">
+<meta property="og:description" content="مشاريع بُنيت فعلًا: مواقع وأنظمة، ومنصة قرار قيد التطوير.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/assets/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطّي إلى المحتوى</a>
+<div class="fx-progress" id="fxProgress" aria-hidden="true"></div>
+<div class="fx-cursor" id="fxCursor" aria-hidden="true"></div>
+<nav class="nav on-dark" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
+    <ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html">الخيرية والمستشفيات</a></li><li><a href="studio.html">Platform Studio</a></li><li><a href="academy.html">الأكاديمية</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="projects.html" class="cur" aria-current="page">المشاريع</a></li><li><a href="guard.html">Guard</a></li><li class="has-sub"><button type="button" class="more-btn" aria-haspopup="true">المزيد ▾</button><ul class="sub"><li><a href="community.html">المجتمع</a></li><li><a href="about.html">عن نيكسورا</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></li></ul>
+    <button class="theme-btn" id="kBtn" aria-label="بحث سريع" title="بحث سريع (Ctrl+K)">🔎</button>
+    <button class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الداكن" title="الوضع الداكن/الفاتح"><span class="ti-sun">☀️</span><span class="ti-moon">🌙</span></button>
+    <a href="contact.html#contact" class="btn btn-primary nav-cta" data-intent="register">سجل الآن</a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-controls="navLinks" aria-expanded="false">☰</button>
+  </div>
+</nav>
+<header class="hero page-hero" id="hero">
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="fx-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fx-grid" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-pill"><span class="live-dot"></span> مشاريعنا</div>
+    <h1><span class="grad-text">مشاريع على أرض الواقع</span></h1>
+    <p class="hero-sub">ما بنيناه فعلًا بأيدينا، وما نعمل عليه الآن.</p>
+    
+  </div>
+</header>
+<main id="main">
+<section id="our-projects">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>مشاريعنا <span class="grad-text">على أرض الواقع</span></h2>
+      <p>مشاريع حقيقية صممناها وبنيناها بأيدينا من الصفر</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card project-card reveal">
+        <span class="p-status st-live">● متاح الآن</span>
+        <h3>Nexora Guard</h3>
+        <div class="p-en">أدوات توعية أمنية داخل الموقع</div>
+        <p>فحص شكل الروابط، تقدير قوة كلمات المرور، تدريب على اكتشاف التصيد، دروس قصيرة، ومرشد بإجابات مكتوبة. كلها تعمل داخل المتصفح بدون إرسال أي بيانات.</p>
+        <a class="p-link" href="guard.html#guard">جرّبه الآن ←</a>
+      </div>
+      <div class="card project-card reveal">
+        <span class="p-status st-live">● متاح الآن</span>
+        <h3>موقع فندق CALMA</h3>
+        <div class="p-en">calmacairohotel.com</div>
+        <p>الموقع الرسمي لفندق بوتيك في وسط القاهرة: حجز مباشر في دقيقة بدون بطاقة، تأكيد فوري عبر واتساب، 7 أنواع غرف بصور حقيقية، وبرامج رحلات داخل المدينة.</p>
+        <a class="p-link" href="https://calmacairohotel.com/" target="_blank" rel="noopener">زيارة الموقع ←</a>
+      </div>
+      <div class="card project-card reveal">
+        <span class="p-status st-live">● متاح الآن</span>
+        <h3>Johnson Smart Film</h3>
+        <div class="p-en">johnsonsmartfilm.com</div>
+        <p>موقع حلول حماية السيارات والزجاج الذكي في مصر: أفلام PPF ذاتية الإصلاح، عزل حراري نانو سيراميك، وزجاج ذكي PDLC يتحول من شفاف لمعتم بضغطة زر.</p>
+        <a class="p-link" href="https://johnsonsmartfilm.com/" target="_blank" rel="noopener">زيارة الموقع ←</a>
+      </div>
+      <div class="card project-card reveal">
+        <span class="p-status st-internal">نظام داخلي</span>
+        <h3>نظام CALMA ERP لإدارة الفنادق</h3>
+        <div class="p-en">H&amp;S · نظام إدارة الفنادق</div>
+        <p>نظام متكامل لإدارة عمليات الفنادق بُني بالكامل من الصفر لصالح شركة H&amp;S لإدارة الفنادق. نظام تشغيل داخلي غير متاح للجمهور.</p>
+        <span class="p-nolink">🔒 نظام داخلي - الوصف فقط بدون رابط عام</span>
+      </div>
+      <div class="card project-card reveal">
+        <span class="p-status st-forming">قيد التطوير</span>
+        <h3>قَرار (Qarar)</h3>
+        <div class="p-en">Qarar — In Development</div>
+        <p>منصة قيد التطوير لمستشار ذكي يحوّل الفكرة إلى خطة شركة رقمية بأرقام محسوبة. <a href="#qarar-spot" style="color:var(--primary);font-weight:800">التفاصيل ↓</a></p>
+        <span class="p-nolink">🚧 قيد التطوير</span>
+      </div>
+      <div class="card project-card reveal">
+        <span class="p-status st-forming">قيد التأسيس</span>
+        <h3>U_GAIN</h3>
+        <div class="p-en">U_GAIN — Under Formation</div>
+        <p>شركة ناشئة قيد التأسيس لاستثمار خبرات تطوير الأعمال: بناء الأنظمة والمواقع والتطبيقات، والتسويق والإعلانات.</p>
+        <span class="p-nolink">🏗️ شركة قيد التأسيس</span>
+      </div>
+    </div>
+
+    <div class="qarar-spot reveal" id="qarar-spot">
+      <div class="qs-head">
+        <span class="p-status st-forming">قيد التطوير</span>
+        <h3>قَرار: من فكرة إلى خطة شركة رقمية</h3>
+        <p>مستشار ذكي يسأل صاحب الفكرة أسئلة مخصوصة لنشاطه، ثم يبني له خطة شركة كاملة. الأرقام تُحسب بالكود، والذكاء الاصطناعي يقترح البنود فقط.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="qs-item"><b>💬 مقابلة مخصوصة</b><span>سؤال واحد كل مرة (من 6 إلى 14 سؤالًا) حسب نوع النشاط. عند "مش عارف" يضع تقديرًا ويكتب أساسه ويعلّمه "تقدير".</span></div>
+        <div class="qs-item"><b>🧮 أرقام محسوبة</b><span>نقطة التعادل، النقد على 12 شهرًا، الفجوة التمويلية، ثلاثة سيناريوهات وخاصية "ماذا لو".</span></div>
+        <div class="qs-item"><b>🗂️ خطة تنفيذية</b><span>التراخيص، التوظيف، الموردون، التشغيل، قنوات البيع، خطة 12 أسبوعًا، المخاطر، وأول 72 ساعة.</span></div>
+        <div class="qs-item"><b>🎨 هوية وموقع</b><span>مسودات اسم وشعار وألوان وموقع تعريفي بسيط، للمراجعة قبل النشر.</span></div>
+        <div class="qs-item"><b>📒 دفتر قرارات</b><span>لا يُسجَّل قرار بدون اعتماد إنسان باسمه، وتُحفظ القرارات في دفتر مختوم.</span></div>
+        <div class="qs-item"><b>👥 صلاحيات وتشغيل</b><span>أدوار مالك ومحاسب وموظف، وتشغيل يومي بسيط: منتجات وعملاء وطلبات ومخزون.</span></div>
+      </div>
+      <div class="qs-limits">
+        <b>ملاحظة:</b> الأرقام التقديرية تعتمد على نوع النشاط وافتراضات المستخدم، وليست بيانات سوق. معلومات التراخيص إرشادية وليست استشارة قانونية.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="success">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>من <span class="grad-text">تجربتنا</span></h2>
+      <p>ما عشناه فعلًا في العمل مع الناس على المشاريع</p>
+    </div>
+    <div class="card quote-card reveal" style="max-width:820px;margin:0 auto"><span class="qmark">”</span><blockquote style="font-size:1.1rem;line-height:2">وظّفنا أشخاصًا معنا في مشاريعنا، وحققوا أرباحًا. واليوم يعمل فريقنا في تطوير الأعمال، ويساعد الشركات على زيادة إيراداتها.</blockquote></div>
+    <div style="text-align:center;margin-top:2.4rem" class="reveal"><a href="contact.html#contact" class="btn btn-gradient">شارك قصتك معنا</a></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container reveal">
+    <h2>ابدأ مشروعك أو مبادرتك معنا</h2>
+    <p>أخبرنا عن نشاطك أو جهتك وسنقترح عليك المنصة المناسبة.</p>
+    <div class="hero-ctas" style="margin-bottom:0">
+      <a href="studio.html" class="btn btn-gradient">ابنِ منصتك في Studio</a>
+      <a href="contact.html#contact" class="btn btn-outline" data-intent="business">تحدث إلى فريقنا</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
+        <p>من الصفر إلى القمة... كل بيزنس وكل جهة خيرية لها منصتها الخاصة.</p>
+        <h4>اشترك في نشرتنا</h4>
+        <form class="newsletter" id="newsForm"><input type="email" name="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required maxlength="160"><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn-primary btn-sm" type="submit">اشترك</button></form>
+      </div>
+      <div><h4>للأعمال والخير</h4><ul><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html">الخيرية والمستشفيات</a></li><li><a href="studio.html">Platform Studio</a></li><li><a href="guard.html">Nexora Guard</a></li></ul></div>
+      <div><h4>البرامج</h4><ul><li><a href="academy.html">الأكاديمية</a></li><li><a href="academy.html#scholarship">المنحة</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="community.html">الفعاليات</a></li></ul></div>
+      <div><h4>عن نيكسورا</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="projects.html">مشاريعنا</a></li><li><a href="about.html#partners">الشراكات</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr">2026</span> Nexora. جميع الحقوق محفوظة. · صُنع بـ ❤️ في مصر</span></div>
+  </div>
+</footer>
+<dialog class="pal" id="pal" aria-label="بحث سريع"><input id="palIn" type="text" placeholder="اذهب إلى قسم... (مثال: Guard، المنحة، التوظيف)" autocomplete="off"><ul id="palList"></ul><div class="pal-hint">↑↓ للتنقل · Enter للذهاب · Esc للإغلاق</div></dialog>
+
+<button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="reg-dialog" id="regDialog" aria-labelledby="regTitle">
+  <form method="dialog" id="regForm" novalidate>
+    <button class="reg-x" value="cancel" aria-label="إغلاق" type="button" id="regX">✕</button>
+    <h3 id="regTitle">سجّل اهتمامك</h3>
+    <p id="regSub" class="reg-sub">اترك بياناتك وسنتواصل معك.</p>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="type" value="register"><input type="hidden" name="intent" id="regIntent">
+    <div class="field"><label for="rName">الاسم</label><input class="input" id="rName" name="name" required maxlength="100" autocomplete="name"></div>
+    <div class="field"><label for="rEmail">البريد الإلكتروني</label><input class="input" id="rEmail" type="email" name="email" required maxlength="160" autocomplete="email" dir="ltr"></div>
+    <div class="field"><label for="rPhone">رقم الهاتف (اختياري)</label><input class="input" id="rPhone" type="tel" name="phone" maxlength="30" autocomplete="tel" dir="ltr"></div>
+    <div class="field"><label for="rMsg">ملاحظات (اختياري)</label><textarea class="input" id="rMsg" name="message" maxlength="1000"></textarea></div>
+    <button type="submit" class="btn btn-primary btn-block" id="regSubmit">إرسال</button>
+    <div class="form-success" id="regOut" role="status" aria-live="polite"></div>
+  </form>
+</dialog>
+<script src="script.js"></script>
+<script src="platform-runtime.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>

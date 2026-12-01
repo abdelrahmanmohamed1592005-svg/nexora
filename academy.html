@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأكاديمية | Nexora</title>
+<meta name="description" content="مسارات الذكاء الاصطناعي والأمن السيبراني، المنحة، المكتبة والتوظيف.">
+<meta name="theme-color" content="#0a3fd1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="الأكاديمية | Nexora">
+<meta property="og:description" content="مسارات الذكاء الاصطناعي والأمن السيبراني، المنحة، المكتبة والتوظيف.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/assets/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطّي إلى المحتوى</a>
+<div class="fx-progress" id="fxProgress" aria-hidden="true"></div>
+<div class="fx-cursor" id="fxCursor" aria-hidden="true"></div>
+<nav class="nav on-dark" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
+    <ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html">الخيرية والمستشفيات</a></li><li><a href="studio.html">Platform Studio</a></li><li><a href="academy.html" class="cur" aria-current="page">الأكاديمية</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="projects.html">المشاريع</a></li><li><a href="guard.html">Guard</a></li><li class="has-sub"><button type="button" class="more-btn" aria-haspopup="true">المزيد ▾</button><ul class="sub"><li><a href="community.html">المجتمع</a></li><li><a href="about.html">عن نيكسورا</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></li></ul>
+    <button class="theme-btn" id="kBtn" aria-label="بحث سريع" title="بحث سريع (Ctrl+K)">🔎</button>
+    <button class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الداكن" title="الوضع الداكن/الفاتح"><span class="ti-sun">☀️</span><span class="ti-moon">🌙</span></button>
+    <a href="contact.html#contact" class="btn btn-primary nav-cta" data-intent="register">سجل الآن</a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-controls="navLinks" aria-expanded="false">☰</button>
+  </div>
+</nav>
+<header class="hero page-hero" id="hero">
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="fx-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fx-grid" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-pill"><span class="live-dot"></span> الأكاديمية</div>
+    <h1><span class="grad-text">أكاديمية Nexora</span></h1>
+    <p class="hero-sub">مسارات عملية في الذكاء الاصطناعي والأمن السيبراني، مع منحة ومكتبة ومركز توظيف.</p>
+    
+  </div>
+</header>
+<main id="main">
+<section id="programs">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>أكاديمية <span class="grad-text">Nexora</span></h2>
+      <p>للذكاء الاصطناعي والأمن السيبراني - اختر مسارك واحترف مستقبلك</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card track reveal">
+        <div class="icon-tile tile-blue">🧠</div>
+        <h3>مهندس الذكاء الاصطناعي</h3>
+        <div class="duration">المدة: 6-12 شهر</div>
+        <ul><li>Python</li><li>Machine Learning</li><li>Deep Learning</li><li>NLP</li><li>Computer Vision</li></ul>
+        <div class="cost">التكلفة المستهدفة: مجاني للمتميزين / رمزي للآخرين</div>
+        <div class="cert">🎯 نستهدف شهادة معتمدة دوليًا</div>
+        <a href="contact.html#contact" class="btn btn-primary btn-block">سجل في المسار</a>
+      </div>
+      <div class="card track reveal">
+        <div class="icon-tile tile-orange">🛡️</div>
+        <h3>محلل الأمن السيبراني</h3>
+        <div class="duration">المدة: 6-12 شهر</div>
+        <ul><li>Penetration Testing</li><li>Security Operations</li><li>Forensics</li><li>SIEM</li></ul>
+        <div class="cost">التكلفة المستهدفة: مجاني للمتميزين / رمزي للآخرين</div>
+        <div class="cert">🎯 نستهدف شهادة معتمدة دوليًا</div>
+        <a href="contact.html#contact" class="btn btn-primary btn-block">سجل في المسار</a>
+      </div>
+      <div class="card track reveal">
+        <div class="icon-tile tile-emerald">📊</div>
+        <h3>عالم البيانات</h3>
+        <div class="duration">المدة: 6-12 شهر</div>
+        <ul><li>Statistics</li><li>Data Analysis</li><li>ML Algorithms</li><li>Visualization</li></ul>
+        <div class="cost">التكلفة المستهدفة: مجاني للمتميزين / رمزي للآخرين</div>
+        <div class="cert">🎯 نستهدف شهادة معتمدة دوليًا</div>
+        <a href="contact.html#contact" class="btn btn-primary btn-block">سجل في المسار</a>
+      </div>
+      <div class="card track reveal">
+        <div class="icon-tile tile-blue">🐞</div>
+        <h3>مختبر الاختراق</h3>
+        <div class="duration">المدة: 6-12 شهر</div>
+        <ul><li>Web/Mobile Pentesting</li><li>Network Security</li><li>Bug Bounty</li></ul>
+        <div class="cost">التكلفة المستهدفة: مجاني للمتميزين / رمزي للآخرين</div>
+        <div class="cert">🎯 نستهدف شهادة معتمدة دوليًا</div>
+        <a href="contact.html#contact" class="btn btn-primary btn-block">سجل في المسار</a>
+      </div>
+    </div>
+    <div class="why-strip reveal">
+      <h3>لماذا نيكسورا؟</h3>
+      <div class="items">
+        <span>تدريب عملي 100%</span><span>مشاريع عملية</span><span>نستهدف توظيف 70%+</span><span>نستهدف منحًا كاملة</span><span>نستهدف متابعة طويلة المدى</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="scholarship">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>🎓 منحة <span class="grad-text">"من الصفر للقمة"</span></h2>
+      <p>فرصتك الذهبية للتغيير - لن ننسى أحداً</p>
+    </div>
+    <h3 style="text-align:center;margin-bottom:1.6rem">الفئات المستهدفة</h3>
+    <div class="grid grid-5">
+      <div class="card heart-card reveal"><div class="heart">♡</div><b>الأيتام والأسر المتعففة</b></div>
+      <div class="card heart-card reveal"><div class="heart">♡</div><b>ذوو الإعاقة</b></div>
+      <div class="card heart-card reveal"><div class="heart">♡</div><b>أبناء القرى النائية</b></div>
+      <div class="card heart-card reveal"><div class="heart">♡</div><b>الفتيات في المحافظات المحرومة</b></div>
+      <div class="card heart-card reveal"><div class="heart">♡</div><b>المعيلون لأسرهم</b></div>
+    </div>
+    <div class="pkg reveal">
+      <h3>ماذا نستهدف أن تشمل المنحة الكاملة؟ <span class="val">(قيمة مستهدفة 45,000 جنيه)</span></h3>
+      <div class="pkg-grid">
+        <div class="pkg-item">تدريب مجاني 100%<div class="v">30,000 جنيه</div></div>
+        <div class="pkg-item">لابتوب مجاني<div class="v">15,000 جنيه</div></div>
+        <div class="pkg-item">كل المواد التعليمية والكتب<div class="v">مجاناً</div></div>
+        <div class="pkg-item">وجبات يومية خلال التدريب<div class="v">مجاناً</div></div>
+        <div class="pkg-item">مواصلات مجانية<div class="v">بطاقة شهرية</div></div>
+        <div class="pkg-item">مصروف شهري<div class="v">1,000 جنيه</div></div>
+        <div class="pkg-item">نستهدف توظيفًا<div class="v">بدخل لا يقل عن 7,000 ج</div></div>
+        <div class="pkg-item">متابعة لمدة سنتين<div class="v">بعد التخرج</div></div>
+      </div>
+    </div>
+    <div class="counts-3">
+      <div class="count-box reveal"><div class="num">100</div><div class="lbl">نستهدف منحة في السنة الأولى</div></div>
+      <div class="count-box reveal"><div class="num">500</div><div class="lbl">نستهدف منحة في السنة الثانية</div></div>
+      <div class="count-box reveal"><div class="num">1,000</div><div class="lbl">نستهدف منحة في السنة الثالثة</div></div>
+    </div>
+    <div class="quote-inline reveal" style="margin-top:2rem"><h4 style="margin-bottom:.4rem">ملاحظة:</h4>تفاصيل المنحة أهداف نعمل عليها، وتُعلن شروط التقديم النهائية عند الإطلاق.</div>
+    <h3 style="text-align:center;margin:2.4rem 0 0">مصادر تمويل المنح</h3>
+    <div class="funding-sources reveal"><span>💝 تبرعات</span><span>🏦 بنوك CSR</span><span>🌍 منح دولية</span><span>💰 نسبة من الأرباح (مستهدفة)</span></div>
+    <div style="text-align:center;margin-top:2.2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap" class="reveal">
+      <a href="contact.html#contact" class="btn btn-primary">تقدم للمنحة الآن</a>
+      <a href="contact.html#contact" class="btn btn-orange">ادعم طالب بمنحة</a>
+    </div>
+  </div>
+</section>
+
+<section id="library">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>📚 مكتبة <span class="grad-text">Nexora</span> المجانية</h2>
+      <p>علّم نفسك - آلاف الموارد المجانية بالعربي</p>
+    </div>
+    <div class="tabs reveal" id="libTabs">
+      <button class="tab active" data-tab="books">كتب</button>
+      <button class="tab" data-tab="soon">مقالات</button>
+      <button class="tab" data-tab="soon">فيديوهات</button>
+      <button class="tab" data-tab="soon">بودكاست</button>
+      <button class="tab" data-tab="soon">أدوات</button>
+    </div>
+    <div id="lib-books">
+      <div class="grid grid-5">
+        <div class="card book-card reveal"><h3>دليل المبتدئ للذكاء الاصطناعي</h3><div class="pages">50 صفحة | PDF/ePub</div><div class="rating">قيد الإعداد</div><button class="btn btn-primary btn-block btn-sm" data-intent="notify-book">أبلغني عند الإتاحة</button></div>
+        <div class="card book-card reveal"><h3>حماية نفسك على الإنترنت</h3><div class="pages">40 صفحة | PDF/ePub</div><div class="rating">قيد الإعداد</div><button class="btn btn-primary btn-block btn-sm" data-intent="notify-book">أبلغني عند الإتاحة</button></div>
+        <div class="card book-card reveal"><h3>من الفكرة للشركة الناشئة</h3><div class="pages">60 صفحة | PDF/ePub</div><div class="rating">قيد الإعداد</div><button class="btn btn-primary btn-block btn-sm" data-intent="notify-book">أبلغني عند الإتاحة</button></div>
+        <div class="card book-card reveal"><h3>Python في 30 يوم</h3><div class="pages">100 صفحة | PDF/ePub</div><div class="rating">قيد الإعداد</div><button class="btn btn-primary btn-block btn-sm" data-intent="notify-book">أبلغني عند الإتاحة</button></div>
+        <div class="card book-card reveal"><h3>الأمن السيبراني للعائلات</h3><div class="pages">35 صفحة | PDF/ePub</div><div class="rating">قيد الإعداد</div><button class="btn btn-primary btn-block btn-sm" data-intent="notify-book">أبلغني عند الإتاحة</button></div>
+      </div>
+      <div style="text-align:center;margin-top:2rem" class="reveal"><button class="btn btn-gradient" data-intent="notify-book">أبلغني عند إتاحة المكتبة</button></div>
+    </div>
+    <div id="lib-soon" class="tab-empty" style="display:none">🚧 قريباً - نعمل على إضافة المحتوى</div>
+  </div>
+</section>
+
+<section class="section-alt" id="jobs">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>💼 مركز <span class="grad-text">التوظيف</span></h2>
+      <p>ابحث عن وظيفة أحلامك من بين آلاف الفرص</p>
+    </div>
+    <div class="job-stats">
+      <div class="stat-chip reveal"><div class="num">5,000+</div><div class="lbl">نستهدف توفير فرصة عمل</div></div>
+      <div class="stat-chip reveal"><div class="num">100+</div><div class="lbl">نستهدف شركة شريكة</div></div>
+      <div class="stat-chip reveal"><div class="num">70%+</div><div class="lbl">نستهدف معدل توظيف</div></div>
+    </div>
+    <div class="search-box reveal"><input type="text" id="jobSearch" placeholder="ابحث عن وظيفة..."><button class="btn btn-primary" type="button" id="jobSearchBtn">ابحث</button></div>
+    <div class="grid grid-2" id="jobsGrid">
+      <div class="card job-card reveal">
+        <h3>AI Engineer</h3><div class="company">مثال توضيحي لشكل الإعلان</div>
+        <div class="job-meta"><span>📍 القاهرة</span><span>🕐 Full-time</span></div>
+        <div class="job-tags"><span>Python</span><span>TensorFlow</span><span>ML</span></div>
+        <div class="job-foot"><span class="match">نموذج توضيحي</span><div class="job-actions"><button class="btn btn-primary btn-sm" data-intent="job">سجّل اهتمامك</button><button class="btn btn-outline btn-sm" data-act="save" aria-pressed="false">حفظ</button><button class="btn btn-outline btn-sm" data-act="share">شارك</button></div></div>
+      </div>
+      <div class="card job-card reveal">
+        <h3>Cybersecurity Analyst</h3><div class="company">مثال توضيحي لشكل الإعلان</div>
+        <div class="job-meta"><span>📍 عن بعد</span><span>🕐 Full-time</span></div>
+        <div class="job-tags"><span>SIEM</span><span>Pentesting</span><span>Networking</span></div>
+        <div class="job-foot"><span class="match">نموذج توضيحي</span><div class="job-actions"><button class="btn btn-primary btn-sm" data-intent="job">سجّل اهتمامك</button><button class="btn btn-outline btn-sm" data-act="save" aria-pressed="false">حفظ</button><button class="btn btn-outline btn-sm" data-act="share">شارك</button></div></div>
+      </div>
+      <div class="card job-card reveal">
+        <h3>Data Scientist</h3><div class="company">مثال توضيحي لشكل الإعلان</div>
+        <div class="job-meta"><span>📍 الإسكندرية</span><span>🕐 Full-time</span></div>
+        <div class="job-tags"><span>Python</span><span>R</span><span>SQL</span><span>Tableau</span></div>
+        <div class="job-foot"><span class="match">نموذج توضيحي</span><div class="job-actions"><button class="btn btn-primary btn-sm" data-intent="job">سجّل اهتمامك</button><button class="btn btn-outline btn-sm" data-act="save" aria-pressed="false">حفظ</button><button class="btn btn-outline btn-sm" data-act="share">شارك</button></div></div>
+      </div>
+      <div class="card job-card reveal">
+        <h3>Penetration Tester</h3><div class="company">مثال توضيحي لشكل الإعلان</div>
+        <div class="job-meta"><span>📍 القاهرة</span><span>🕐 Full-time</span></div>
+        <div class="job-tags"><span>OSCP</span><span>Burp Suite</span><span>Metasploit</span></div>
+        <div class="job-foot"><span class="match">نموذج توضيحي</span><div class="job-actions"><button class="btn btn-primary btn-sm" data-intent="job">سجّل اهتمامك</button><button class="btn btn-outline btn-sm" data-act="save" aria-pressed="false">حفظ</button><button class="btn btn-outline btn-sm" data-act="share">شارك</button></div></div>
+      </div>
+    </div>
+    <div class="cv-cards">
+      <div class="card pillar reveal"><div class="icon-tile tile-blue">📄</div><h3>CV Builder</h3><p>أنشئ سيرتك الذاتية الاحترافية في دقائق - مجاناً</p><button class="btn btn-primary" style="margin-top:1rem" data-intent="cv-builder">أبلغني عند الإطلاق</button></div>
+      <div class="card pillar reveal"><div class="icon-tile tile-emerald">✅</div><h3>مراجعة CV</h3><p>هل CV جاهزة؟ سجّل طلبك وسنتواصل معك عند تفعيل الخدمة</p><button class="btn btn-primary" style="margin-top:1rem" data-intent="cv-review">اطلب مراجعة CV</button></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem" class="reveal"><a href="#jobs" class="btn btn-outline">تصفح كل الوظائف</a></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container reveal">
+    <h2>ابدأ مشروعك أو مبادرتك معنا</h2>
+    <p>أخبرنا عن نشاطك أو جهتك وسنقترح عليك المنصة المناسبة.</p>
+    <div class="hero-ctas" style="margin-bottom:0">
+      <a href="studio.html" class="btn btn-gradient">ابنِ منصتك في Studio</a>
+      <a href="contact.html#contact" class="btn btn-outline" data-intent="business">تحدث إلى فريقنا</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
+        <p>من الصفر إلى القمة... كل بيزنس وكل جهة خيرية لها منصتها الخاصة.</p>
+        <h4>اشترك في نشرتنا</h4>
+        <form class="newsletter" id="newsForm"><input type="email" name="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required maxlength="160"><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn-primary btn-sm" type="submit">اشترك</button></form>
+      </div>
+      <div><h4>للأعمال والخير</h4><ul><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html">الخيرية والمستشفيات</a></li><li><a href="studio.html">Platform Studio</a></li><li><a href="guard.html">Nexora Guard</a></li></ul></div>
+      <div><h4>البرامج</h4><ul><li><a href="academy.html">الأكاديمية</a></li><li><a href="academy.html#scholarship">المنحة</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="community.html">الفعاليات</a></li></ul></div>
+      <div><h4>عن نيكسورا</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="projects.html">مشاريعنا</a></li><li><a href="about.html#partners">الشراكات</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr">2026</span> Nexora. جميع الحقوق محفوظة. · صُنع بـ ❤️ في مصر</span></div>
+  </div>
+</footer>
+<dialog class="pal" id="pal" aria-label="بحث سريع"><input id="palIn" type="text" placeholder="اذهب إلى قسم... (مثال: Guard، المنحة، التوظيف)" autocomplete="off"><ul id="palList"></ul><div class="pal-hint">↑↓ للتنقل · Enter للذهاب · Esc للإغلاق</div></dialog>
+
+<button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="reg-dialog" id="regDialog" aria-labelledby="regTitle">
+  <form method="dialog" id="regForm" novalidate>
+    <button class="reg-x" value="cancel" aria-label="إغلاق" type="button" id="regX">✕</button>
+    <h3 id="regTitle">سجّل اهتمامك</h3>
+    <p id="regSub" class="reg-sub">اترك بياناتك وسنتواصل معك.</p>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="type" value="register"><input type="hidden" name="intent" id="regIntent">
+    <div class="field"><label for="rName">الاسم</label><input class="input" id="rName" name="name" required maxlength="100" autocomplete="name"></div>
+    <div class="field"><label for="rEmail">البريد الإلكتروني</label><input class="input" id="rEmail" type="email" name="email" required maxlength="160" autocomplete="email" dir="ltr"></div>
+    <div class="field"><label for="rPhone">رقم الهاتف (اختياري)</label><input class="input" id="rPhone" type="tel" name="phone" maxlength="30" autocomplete="tel" dir="ltr"></div>
+    <div class="field"><label for="rMsg">ملاحظات (اختياري)</label><textarea class="input" id="rMsg" name="message" maxlength="1000"></textarea></div>
+    <button type="submit" class="btn btn-primary btn-block" id="regSubmit">إرسال</button>
+    <div class="form-success" id="regOut" role="status" aria-live="polite"></div>
+  </form>
+</dialog>
+<script src="script.js"></script>
+<script src="platform-runtime.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>

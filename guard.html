@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora Guard | أدوات أمان للتوعية</title>
+<meta name="description" content="فحص الرابط، مولّد كلمات المرور، كشف التسريب، تدريب التصيد، وقيّم أمانك.">
+<meta name="theme-color" content="#0a3fd1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Nexora Guard | أدوات أمان للتوعية">
+<meta property="og:description" content="فحص الرابط، مولّد كلمات المرور، كشف التسريب، تدريب التصيد، وقيّم أمانك.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/assets/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطّي إلى المحتوى</a>
+<div class="fx-progress" id="fxProgress" aria-hidden="true"></div>
+<div class="fx-cursor" id="fxCursor" aria-hidden="true"></div>
+<nav class="nav on-dark" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
+    <ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html">الخيرية والمستشفيات</a></li><li><a href="studio.html">Platform Studio</a></li><li><a href="academy.html">الأكاديمية</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="projects.html">المشاريع</a></li><li><a href="guard.html" class="cur" aria-current="page">Guard</a></li><li class="has-sub"><button type="button" class="more-btn" aria-haspopup="true">المزيد ▾</button><ul class="sub"><li><a href="community.html">المجتمع</a></li><li><a href="about.html">عن نيكسورا</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></li></ul>
+    <button class="theme-btn" id="kBtn" aria-label="بحث سريع" title="بحث سريع (Ctrl+K)">🔎</button>
+    <button class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الداكن" title="الوضع الداكن/الفاتح"><span class="ti-sun">☀️</span><span class="ti-moon">🌙</span></button>
+    <a href="contact.html#contact" class="btn btn-primary nav-cta" data-intent="register">سجل الآن</a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-controls="navLinks" aria-expanded="false">☰</button>
+  </div>
+</nav>
+<header class="hero page-hero" id="hero">
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="fx-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fx-grid" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-pill"><span class="live-dot"></span> أدوات أمان للتوعية</div>
+    <h1><span class="grad-text">Nexora Guard</span></h1>
+    <p class="hero-sub">أدوات تعمل داخل متصفحك. مجانية وبدون تسجيل.</p>
+    
+  </div>
+</header>
+<main id="main">
+<section id="guard">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="badge-alert">أدوات أمان للتوعية</span>
+      <h2>Nexora <span class="grad-text">Guard</span></h2>
+      <p>أدوات الفحص والتدريب تعمل داخل متصفحك ولا يُرسَل منها شيء. المرشد الذكي وحده يرسل سؤالك إلى الخادم عند استخدامه.</p>
+    </div>
+    <div class="g-tabs" role="tablist">
+      <button class="g-tab active" data-tab="g-link">🔗 فحص الرابط</button>
+      <button class="g-tab" data-tab="g-pass">🔑 قوة كلمة المرور</button>
+      <button class="g-tab" data-tab="g-gen">⚙️ مولّد كلمات المرور</button>
+      <button class="g-tab" data-tab="g-leak">🕵️ هل تسرّبت كلمة مروري؟</button>
+      <button class="g-tab" data-tab="g-score">📊 قيّم أمانك</button>
+      <button class="g-tab" data-tab="g-quiz">🎣 تدريب التصيد</button>
+      <button class="g-tab" data-tab="g-learn">🎓 دروس قصيرة</button>
+      <button class="g-tab" data-tab="g-ask">💬 اسأل المرشد</button>
+    </div>
+    <div class="g-panel card active" id="g-link">
+      <h3>فحص رابط مشبوه</h3>
+      <p>الصق رابطًا وسنحلل شكله بقواعد معروفة (بدون الدخول إليه). النتيجة مؤشر وليست ضمانًا.</p>
+      <div class="g-row"><input id="gUrl" type="text" dir="ltr" placeholder="https://example.com/login" autocomplete="off"><button class="btn btn-primary" id="gUrlBtn">افحص</button></div>
+      <div class="g-result" id="gUrlOut"></div>
+    </div>
+    <div class="g-panel card" id="g-pass">
+      <h3>تقدير قوة كلمة المرور</h3>
+      <p>التحليل يتم داخل صفحتك فقط. لا تكتب كلمة مرور حقيقية تستخدمها فعلًا؛ جرّب نمطًا مشابهًا.</p>
+      <input id="gPass" type="text" dir="ltr" placeholder="اكتب نمطًا للتجربة" autocomplete="off">
+      <div class="g-bar"><span id="gBar"></span></div>
+      <div class="g-result" id="gPassOut">ابدأ الكتابة لرؤية التقدير.</div>
+    </div>
+    <div class="g-panel card" id="g-gen">
+      <h3>مولّد كلمات مرور قوية</h3>
+      <p>يُنشأ داخل متصفحك بمولّد أرقام عشوائية آمن، ولا يُرسل ولا يُحفظ في أي مكان.</p>
+      <div class="g-row"><input id="gGenOut" type="text" dir="ltr" readonly aria-label="كلمة المرور المولّدة"><button class="btn btn-primary" id="gGenBtn">ولّد</button><button class="btn btn-outline" id="gGenCopy">نسخ</button></div>
+      <div class="g-gen-opts"><label>الطول: <b id="gGenLenV">16</b><input type="range" id="gGenLen" min="10" max="40" value="16"></label>
+        <label><input type="checkbox" id="gGenSym" checked> رموز</label><label><input type="checkbox" id="gGenNum" checked> أرقام</label><label><input type="checkbox" id="gGenAmb"> تجنّب الحروف المتشابهة</label></div>
+      <div class="g-bar"><span id="gGenBar"></span></div>
+      <div class="g-result" id="gGenOutNote"></div>
+    </div>
+    <div class="g-panel card" id="g-leak">
+      <h3>هل ظهرت كلمة مروري في تسريبات؟</h3>
+      <p>نستخدم خدمة Have I Been Pwned بطريقة k-anonymity: يُحسب الـSHA-1 داخل متصفحك وتُرسل أول 5 خانات فقط منه، فلا تغادر كلمة المرور جهازك. مع ذلك، الأفضل أن تجرّب كلمة قديمة لا تستخدمها الآن.</p>
+      <div class="g-row"><input id="gLeak" type="text" dir="ltr" placeholder="اكتب كلمة مرور للفحص" autocomplete="off"><button class="btn btn-primary" id="gLeakBtn">افحص</button></div>
+      <div class="g-result" id="gLeakOut" aria-live="polite"></div>
+    </div>
+    <div class="g-panel card" id="g-score">
+      <h3>قيّم عاداتك الأمنية</h3>
+      <p>اختر ما تفعله فعلًا. يُحسب داخل متصفحك ولا يُحفظ ولا يُرسل.</p>
+      <div class="score-wrap"><div class="score-ring" id="scRing"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="scFg"/></svg><b id="scNum">0</b></div>
+      <div class="score-list" id="scList"><label><input type="checkbox"> أستخدم كلمة مرور مختلفة لكل حساب مهم</label><label><input type="checkbox"> أستخدم مدير كلمات مرور</label><label><input type="checkbox"> فعّلت التحقق بخطوتين على البريد والحسابات المهمة</label><label><input type="checkbox"> أحدّث هاتفي وحاسوبي بانتظام</label><label><input type="checkbox"> لا أضغط روابط الرسائل غير المتوقعة وأفتح الموقع بنفسي</label><label><input type="checkbox"> لا أشارك أكواد التحقق (OTP) مع أي أحد</label><label><input type="checkbox"> أحتفظ بنسخة احتياطية من ملفاتي المهمة</label><label><input type="checkbox"> أثبّت التطبيقات من المتاجر الرسمية فقط</label><label><input type="checkbox"> أراجع صلاحيات التطبيقات وأحذف ما لا أستخدمه</label><label><input type="checkbox"> أتجنب الحسابات الحساسة على الواي فاي العام</label></div></div>
+      <div class="g-result" id="scOut" aria-live="polite"></div>
+    </div>
+    <div class="g-panel card" id="g-quiz">
+      <h3>تدريب اكتشاف التصيد</h3>
+      <p>رسائل مكتوبة للتدريب. حدد هل الرسالة احتيال أم سليمة.</p>
+      <div id="gQuiz"></div>
+    </div>
+    <div class="g-panel card" id="g-learn">
+      <h3>دروس قصيرة في الوعي السيبراني</h3>
+      <div id="gLearn"></div>
+    </div>
+    <div class="g-panel card" id="g-ask">
+      <h3>مرشد الأمان</h3>
+      <p id="gAskNote">مرشد يعتمد على قواعد وإجابات مكتوبة مسبقًا (ليس ذكاءً اصطناعيًا)، ويغطي أسئلة الأمان الشائعة.</p>
+      <div class="g-chips" id="gChips"></div>
+      <div class="g-chat" id="gChat"></div>
+      <div class="g-row"><input id="gQ" type="text" placeholder="اكتب سؤالك، مثال: كيف أحمي حسابي؟"><button class="btn btn-primary" id="gQBtn">إرسال</button></div>
+    </div>
+    <p class="g-note">إرشادات عامة للتوعية وليست خدمة حماية أو استشارة أمنية متخصصة.</p>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container reveal">
+    <h2>ابدأ مشروعك أو مبادرتك معنا</h2>
+    <p>أخبرنا عن نشاطك أو جهتك وسنقترح عليك المنصة المناسبة.</p>
+    <div class="hero-ctas" style="margin-bottom:0">
+      <a href="studio.html" class="btn btn-gradient">ابنِ منصتك في Studio</a>
+      <a href="contact.html#contact" class="btn btn-outline" data-intent="business">تحدث إلى فريقنا</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
+        <p>من الصفر إلى القمة... كل بيزنس وكل جهة خيرية لها منصتها الخاصة.</p>
+        <h4>اشترك في نشرتنا</h4>
+        <form class="newsletter" id="newsForm"><input type="email" name="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required maxlength="160"><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn-primary btn-sm" type="submit">اشترك</button></form>
+      </div>
+      <div><h4>للأعمال والخير</h4><ul><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html">الخيرية والمستشفيات</a></li><li><a href="studio.html">Platform Studio</a></li><li><a href="guard.html">Nexora Guard</a></li></ul></div>
+      <div><h4>البرامج</h4><ul><li><a href="academy.html">الأكاديمية</a></li><li><a href="academy.html#scholarship">المنحة</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="community.html">الفعاليات</a></li></ul></div>
+      <div><h4>عن نيكسورا</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="projects.html">مشاريعنا</a></li><li><a href="about.html#partners">الشراكات</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr">2026</span> Nexora. جميع الحقوق محفوظة. · صُنع بـ ❤️ في مصر</span></div>
+  </div>
+</footer>
+<dialog class="pal" id="pal" aria-label="بحث سريع"><input id="palIn" type="text" placeholder="اذهب إلى قسم... (مثال: Guard، المنحة، التوظيف)" autocomplete="off"><ul id="palList"></ul><div class="pal-hint">↑↓ للتنقل · Enter للذهاب · Esc للإغلاق</div></dialog>
+
+<button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="reg-dialog" id="regDialog" aria-labelledby="regTitle">
+  <form method="dialog" id="regForm" novalidate>
+    <button class="reg-x" value="cancel" aria-label="إغلاق" type="button" id="regX">✕</button>
+    <h3 id="regTitle">سجّل اهتمامك</h3>
+    <p id="regSub" class="reg-sub">اترك بياناتك وسنتواصل معك.</p>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="type" value="register"><input type="hidden" name="intent" id="regIntent">
+    <div class="field"><label for="rName">الاسم</label><input class="input" id="rName" name="name" required maxlength="100" autocomplete="name"></div>
+    <div class="field"><label for="rEmail">البريد الإلكتروني</label><input class="input" id="rEmail" type="email" name="email" required maxlength="160" autocomplete="email" dir="ltr"></div>
+    <div class="field"><label for="rPhone">رقم الهاتف (اختياري)</label><input class="input" id="rPhone" type="tel" name="phone" maxlength="30" autocomplete="tel" dir="ltr"></div>
+    <div class="field"><label for="rMsg">ملاحظات (اختياري)</label><textarea class="input" id="rMsg" name="message" maxlength="1000"></textarea></div>
+    <button type="submit" class="btn btn-primary btn-block" id="regSubmit">إرسال</button>
+    <div class="form-success" id="regOut" role="status" aria-live="polite"></div>
+  </form>
+</dialog>
+<script src="script.js"></script>
+<script src="platform-runtime.js"></script>
+<script src="fx.js"></script>
+<script src="guard.js"></script>
+</body>
+</html>
