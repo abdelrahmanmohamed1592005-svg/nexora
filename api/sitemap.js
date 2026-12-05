@@ -1,6 +1,6 @@
 // Dynamic sitemap + robots so no domain has to be hard-coded.
 'use strict';
-const PAGES = ['', 'business', 'charity', 'studio', 'academy', 'initiatives', 'projects', 'guard', 'community', 'about', 'contact'];
+const PAGES = ['', 'courses', 'ai-courses', 'business', 'charity', 'studio', 'academy', 'initiatives', 'projects', 'guard', 'community', 'about', 'contact'];
 module.exports = function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host;
   const base = 'https://' + host;

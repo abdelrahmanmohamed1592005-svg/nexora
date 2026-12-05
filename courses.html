@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدورات | Nexora</title>
+<meta name="description" content="دورات منشورة بعد مراجعة بشرية، مع اختبارات تُصحَّح على الخادم وشهادات إتمام قابلة للتحقق.">
+<meta name="theme-color" content="#0a3fd1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="الدورات | Nexora">
+<meta property="og:description" content="دورات منشورة بعد مراجعة بشرية، مع اختبارات تُصحَّح على الخادم وشهادات إتمام قابلة للتحقق.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/assets/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطّي إلى المحتوى</a>
+<div class="fx-progress" id="fxProgress" aria-hidden="true"></div>
+<div class="fx-cursor" id="fxCursor" aria-hidden="true"></div>
+<nav class="nav on-dark" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
+    <ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html">الخيرية والمستشفيات</a></li><li><a href="studio.html">Platform Studio</a></li><li><a href="academy.html">الأكاديمية</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="projects.html">المشاريع</a></li><li><a href="guard.html">Guard</a></li><li class="has-sub"><button type="button" class="more-btn cur" aria-haspopup="true">المزيد ▾</button><ul class="sub"><li><a href="courses.html" class="cur" aria-current="page">الدورات</a></li><li><a href="community.html">المجتمع</a></li><li><a href="about.html">عن نيكسورا</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></li></ul>
+    <button class="theme-btn" id="langBtn" type="button" aria-label="Switch to English" title="English">EN</button>
+    <button class="theme-btn" id="kBtn" aria-label="بحث سريع" title="بحث سريع (Ctrl+K)">🔎</button>
+    <button class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الداكن" title="الوضع الداكن/الفاتح"><span class="ti-sun">☀️</span><span class="ti-moon">🌙</span></button>
+    <a href="contact.html#contact" class="btn btn-primary nav-cta" data-intent="register">سجل الآن</a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-controls="navLinks" aria-expanded="false">☰</button>
+  </div>
+</nav>
+<header class="hero page-hero" id="hero">
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="fx-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fx-grid" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-pill"><span class="live-dot"></span> الأكاديمية</div>
+    <h1><span class="grad-text">تعلّم بمسار واضح</span></h1>
+    <p class="hero-sub">دروس قصيرة، اختبارات تُصحَّح على الخادم، وشهادة إتمام يمكن التحقق منها.</p>
+    <div class="hero-ctas"><a href="ai-courses.html" class="btn btn-outline">أنشئ دورة بالذكاء الاصطناعي</a></div>
+  </div>
+</header>
+<main id="main">
+<section id="courses"><div class="container"><div class="sec-head reveal"><span class="badge-soft">Nexora Academy</span><h2>الدورات <span class="grad-text">المنشورة</span></h2><p>دورات أُعدّت بمساعدة الذكاء الاصطناعي وراجعها مشرف بشري قبل النشر</p></div><div id="cList"><p class="legal">جارٍ التحميل...</p></div></div></section><section id="verify"><div class="container"><div class="sec-head reveal"><h2>تحقق من <span class="grad-text">شهادة</span></h2><p>أدخل رمز الشهادة للتأكد من صحتها</p></div><div class="card" id="certCheck" style="max-width:560px;margin:0 auto"><div class="g-row"><input id="certCode" class="input" dir="ltr" placeholder="مثال: 9F3A1C7B2D40"><button class="btn btn-primary" id="certBtn" type="button">تحقق</button></div><div id="certOut" style="margin-top:.8rem"></div></div></div></section>
+</main>
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
+        <p>من الصفر إلى القمة... كل بيزنس وكل جهة خيرية لها منصتها الخاصة.</p>
+        <h4>اشترك في نشرتنا</h4>
+        <form class="newsletter" id="newsForm"><input type="email" name="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required maxlength="160"><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn-primary btn-sm" type="submit">اشترك</button></form>
+      </div>
+      <div><h4>للأعمال والخير</h4><ul><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html">الخيرية والمستشفيات</a></li><li><a href="studio.html">Platform Studio</a></li><li><a href="guard.html">Nexora Guard</a></li></ul></div>
+      <div><h4>البرامج</h4><ul><li><a href="academy.html">الأكاديمية</a></li><li><a href="academy.html#scholarship">المنحة</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="community.html">الفعاليات</a></li></ul></div>
+      <div><h4>عن نيكسورا</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="projects.html">مشاريعنا</a></li><li><a href="about.html#partners">الشراكات</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr">2026</span> Nexora. جميع الحقوق محفوظة. · صُنع بـ ❤️ في مصر</span></div>
+  </div>
+</footer>
+<dialog class="pal" id="pal" aria-label="بحث سريع"><input id="palIn" type="text" placeholder="اذهب إلى قسم... (مثال: Guard، المنحة، التوظيف)" autocomplete="off"><ul id="palList"></ul><div class="pal-hint">↑↓ للتنقل · Enter للذهاب · Esc للإغلاق</div></dialog>
+
+<button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="reg-dialog" id="regDialog" aria-labelledby="regTitle">
+  <form method="dialog" id="regForm" novalidate>
+    <button class="reg-x" value="cancel" aria-label="إغلاق" type="button" id="regX">✕</button>
+    <h3 id="regTitle">سجّل اهتمامك</h3>
+    <p id="regSub" class="reg-sub">اترك بياناتك وسنتواصل معك.</p>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="type" value="register"><input type="hidden" name="intent" id="regIntent">
+    <div class="field"><label for="rName">الاسم</label><input class="input" id="rName" name="name" required maxlength="100" autocomplete="name"></div>
+    <div class="field"><label for="rEmail">البريد الإلكتروني</label><input class="input" id="rEmail" type="email" name="email" required maxlength="160" autocomplete="email" dir="ltr"></div>
+    <div class="field"><label for="rPhone">رقم الهاتف (اختياري)</label><input class="input" id="rPhone" type="tel" name="phone" maxlength="30" autocomplete="tel" dir="ltr"></div>
+    <div class="field"><label for="rMsg">ملاحظات (اختياري)</label><textarea class="input" id="rMsg" name="message" maxlength="1000"></textarea></div>
+    <button type="submit" class="btn btn-primary btn-block" id="regSubmit">إرسال</button>
+    <div class="form-success" id="regOut" role="status" aria-live="polite"></div>
+  </form>
+</dialog>
+<script src="script.js"></script>
+<script src="platform-runtime.js"></script>
+<script src="fx.js"></script>
+<script src="i18n.js"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script src="courses.js"></script>
+</body>
+</html>

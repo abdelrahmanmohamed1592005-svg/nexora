@@ -251,7 +251,7 @@ CH_TECH = '''<section id="ch-assistive">
 
 # ---------- layout ----------
 NAV = [('index.html','الرئيسية'),('business.html','رجال الأعمال'),('charity.html','الخيرية والمستشفيات'),('studio.html','Platform Studio'),('academy.html','الأكاديمية'),('initiatives.html','المبادرات'),('projects.html','المشاريع'),('guard.html','Guard')]
-MORE = [('community.html','المجتمع'),('about.html','عن نيكسورا'),('contact.html','تواصل معنا')]
+MORE = [('courses.html','الدورات'),('community.html','المجتمع'),('about.html','عن نيكسورا'),('contact.html','تواصل معنا')]
 def nav(cur):
     li = ''.join('<li><a href="%s"%s>%s</a></li>' % (f, ' class="cur" aria-current="page"' if f == cur else '', t) for f, t in NAV)
     sub = ''.join('<li><a href="%s"%s>%s</a></li>' % (f, ' class="cur" aria-current="page"' if f == cur else '', t) for f, t in MORE)
@@ -394,15 +394,16 @@ STUDIO_BODY = '''<section id="studio">
       </div>
       <div class="st-prev"><div class="st-frame"><div class="st-dots"><i></i><i></i><i></i><span>معاينة حية</span></div><div id="stPrev"></div></div></div>
     </div>
+    <div class="card st-cloud" id="stCloud"><h3>☁️ حفظ سحابي بقاعدة بيانات (اختياري)</h3><div id="stCloudBody"></div></div>
     <p class="legal">البيانات التي تدخلها هنا تُحفظ في متصفحك فقط ولا تُرسل لأي خادم. المنصة المصدّرة ملف HTML مستقل. للاستخدام الفعلي بعدة مستخدمين وقاعدة بيانات وصلاحيات نبنيها لك كنظام حقيقي.</p>
   </div>
 </section>'''
 build('studio.html', 'Platform Studio | Nexora', 'ابنِ منصة خاصة بنشاطك في دقائق: وحدات جاهزة ومعاينة حية وتصدير كملف مستقل.',
       page_hero('Platform Studio', 'كل بيزنس له منصته', 'اختر نشاطك والوحدات، وشاهد منصتك تعمل الآن. ثم صدّرها أو اطلب تنفيذها كنظام حقيقي.'),
-      [STUDIO_BODY, CIRCLE, TECH, CTA], ('circle.js', 'studio.js'))
+      [STUDIO_BODY, CIRCLE, TECH, CTA], ('config.js', 'db.js', 'circle.js', 'studio.js'))
 build('academy.html', 'الأكاديمية | Nexora', 'مسارات الذكاء الاصطناعي والأمن السيبراني، المنحة، المكتبة والتوظيف.',
       page_hero('الأكاديمية', 'أكاديمية Nexora', 'مسارات عملية في الذكاء الاصطناعي والأمن السيبراني، مع منحة ومكتبة ومركز توظيف.'),
-      [S['programs'], S['scholarship'], S['library'], S['jobs'], CTA])
+      [S['programs'], '<section id="live-courses"><div class="container">' + head_sec('دورات <span class="grad-text">تعمل الآن</span>', 'دروس واختبارات وشهادات إتمام، من إعداد الذكاء الاصطناعي بعد مراجعة بشرية') + '<div style="text-align:center"><a href="courses.html" class="btn btn-primary">تصفّح الدورات ←</a> <a href="ai-courses.html" class="btn btn-outline">أنشئ دورة بالذكاء الاصطناعي</a></div></div></section>', S['scholarship'], S['library'], S['jobs'], CTA])
 build('initiatives.html', 'المبادرات | Nexora', 'مركز الابتكار والتكنولوجيا للجميع ومصر آمنة سيبرانيًا ومركز الأبحاث.',
       page_hero('المبادرات', 'مبادرات تصنع الفرق', 'ابتكار وتكنولوجيا مساعدة وأمن سيبراني وأبحاث.'),
       [S['initiatives'], S['tech-all'], S['cyber-egypt'], S['research'], CTA])
@@ -418,6 +419,19 @@ build('community.html', 'المجتمع | Nexora', 'الفعاليات الكب�
 build('about.html', 'عن نيكسورا | Nexora', 'الرؤية وخارطة الطريق والتحديات والشراكات.',
       page_hero('عن نيكسورا', 'من الصفر إلى القمة', 'رؤيتنا وخطتنا وتحدياتنا بصراحة.'),
       [S['why'], S['vision'], S['challenges'], S['roadmap'], S['partners'], CTA])
+
+COURSES_BODY = '<section id="courses"><div class="container">' + head_sec('الدورات <span class="grad-text">المنشورة</span>', 'دورات أُعدّت بمساعدة الذكاء الاصطناعي وراجعها مشرف بشري قبل النشر', 'Nexora Academy') + '<div id="cList"><p class="legal">جارٍ التحميل...</p></div></div></section><section id="verify" class="section-alt"><div class="container">' + head_sec('تحقق من <span class="grad-text">شهادة</span>', 'أدخل رمز الشهادة للتأكد من صحتها') + '<div class="card" id="certCheck" style="max-width:560px;margin:0 auto"><div class="g-row"><input id="certCode" class="input" dir="ltr" placeholder="مثال: 9F3A1C7B2D40"><button class="btn btn-primary" id="certBtn" type="button">تحقق</button></div><div id="certOut" style="margin-top:.8rem"></div></div></div></section>'
+build('courses.html', 'الدورات | Nexora', 'دورات منشورة بعد مراجعة بشرية، مع اختبارات تُصحَّح على الخادم وشهادات إتمام قابلة للتحقق.',
+      page_hero('الأكاديمية', 'تعلّم بمسار واضح', 'دروس قصيرة، اختبارات تُصحَّح على الخادم، وشهادة إتمام يمكن التحقق منها.', '<a href="ai-courses.html" class="btn btn-outline">أنشئ دورة بالذكاء الاصطناعي</a>'), [COURSES_BODY], ('config.js', 'db.js', 'courses.js'))
+build('course.html', 'دورة | Nexora', 'تعلّم الدرس واختبر نفسك واحصل على شهادة إتمام.',
+      page_hero('دورة', 'ابدأ التعلّم', 'أكمل الدروس واجتز الاختبارات بنسبة 70% أو أكثر.'), ['<section id="learn"><div class="container"><div id="lrn"><p class="legal">جارٍ التحميل...</p></div></div></section>'], ('config.js', 'db.js', 'courses.js'))
+build('ai-courses.html', 'مصنع الدورات بالذكاء الاصطناعي | Nexora', 'ولّد مخطط دورة ودروسها واختباراتها بالذكاء الاصطناعي، راجعها، ثم انشرها بموافقة مدير.',
+      page_hero('للمشرفين', 'مصنع الدورات بالذكاء الاصطناعي', 'الذكاء الاصطناعي يكتب المسودة، وأنت تراجع، ومدير الجهة يعتمد النشر.'), ['<section id="aistudio"><div class="container"><div id="aiStudio"><p class="legal">جارٍ التحميل...</p></div></div></section>'], ('config.js', 'db.js', 'courses.js'))
+build('certificate.html', 'شهادة إتمام | Nexora', 'شهادة إتمام من Nexora Academy قابلة للتحقق.',
+      page_hero('Nexora Academy', 'شهادة إتمام', 'يمكن لأي شخص التحقق من صحتها برمزها.'), ['<section id="certsec"><div class="container"><div id="certView"><p class="legal">جارٍ التحميل...</p></div></div></section>'], ('config.js', 'db.js', 'courses.js'))
+TRANS = '<section id="transparency"><div class="container">' + head_sec('لوحة <span class="grad-text">الشفافية</span>', 'مجاميع عامة تنشرها الجهة طوعًا', 'شفافية') + '<div id="trOut"><p class="legal">جارٍ التحميل...</p></div></div></section>'
+build('transparency.html', 'لوحة الشفافية | Nexora', 'مجاميع عامة عن التبرعات والمصروفات والمستفيدين تنشرها الجهة الخيرية.',
+      page_hero('لوحة الشفافية', 'أين تذهب التبرعات؟', 'أرقام مجمّعة فقط، تنشرها الجهة بإرادتها.'), [TRANS], ('config.js', 'db.js', 'transparency.js'))
 contact_secs = [S['faq'], S['contact']]
 build('contact.html', 'تواصل معنا | Nexora', 'تواصل مع فريق نيكسورا: استفسارات، شراكات، تسجيل.',
       page_hero('تواصل معنا', 'يسعدنا سماعك', 'أخبرنا عن نشاطك أو جهتك وسنرد عليك.'),

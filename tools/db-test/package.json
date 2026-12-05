@@ -1,0 +1,3 @@
+{ "name": "nexora-db-tests", "private": true, "type": "module",
+  "scripts": { "test:schema": "node schema.test.mjs ../../db/schema.sql", "test:courses": "node courses.schema.test.mjs ../../db", "test:e2e": "node e2e.test.mjs ../.. ./out", "test:academy": "node academy.e2e.test.mjs ../.. ./out", "test:ai": "node ../ai-test/ai.test.cjs", "test:export": "node ../finetune/export.test.cjs" },
+  "devDependencies": { "@electric-sql/pglite": "^0.2.0", "playwright": "^1.40.0" } }

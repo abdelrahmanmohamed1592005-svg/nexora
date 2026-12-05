@@ -29,7 +29,7 @@
 <nav class="nav on-dark" id="nav">
   <div class="container nav-inner">
     <a href="index.html" class="logo"><span class="grad-text">Nexora</span></a>
-    <ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html">الخيرية والمستشفيات</a></li><li><a href="studio.html" class="cur" aria-current="page">Platform Studio</a></li><li><a href="academy.html">الأكاديمية</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="projects.html">المشاريع</a></li><li><a href="guard.html">Guard</a></li><li class="has-sub"><button type="button" class="more-btn" aria-haspopup="true">المزيد ▾</button><ul class="sub"><li><a href="community.html">المجتمع</a></li><li><a href="about.html">عن نيكسورا</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></li></ul>
+    <ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="business.html">رجال الأعمال</a></li><li><a href="charity.html">الخيرية والمستشفيات</a></li><li><a href="studio.html" class="cur" aria-current="page">Platform Studio</a></li><li><a href="academy.html">الأكاديمية</a></li><li><a href="initiatives.html">المبادرات</a></li><li><a href="projects.html">المشاريع</a></li><li><a href="guard.html">Guard</a></li><li class="has-sub"><button type="button" class="more-btn" aria-haspopup="true">المزيد ▾</button><ul class="sub"><li><a href="courses.html">الدورات</a></li><li><a href="community.html">المجتمع</a></li><li><a href="about.html">عن نيكسورا</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></li></ul>
     <button class="theme-btn" id="langBtn" type="button" aria-label="Switch to English" title="English">EN</button>
     <button class="theme-btn" id="kBtn" aria-label="بحث سريع" title="بحث سريع (Ctrl+K)">🔎</button>
     <button class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الداكن" title="الوضع الداكن/الفاتح"><span class="ti-sun">☀️</span><span class="ti-moon">🌙</span></button>
@@ -62,6 +62,7 @@
       </div>
       <div class="st-prev"><div class="st-frame"><div class="st-dots"><i></i><i></i><i></i><span>معاينة حية</span></div><div id="stPrev"></div></div></div>
     </div>
+    <div class="card st-cloud" id="stCloud"><h3>☁️ حفظ سحابي بقاعدة بيانات (اختياري)</h3><div id="stCloudBody"></div></div>
     <p class="legal">البيانات التي تدخلها هنا تُحفظ في متصفحك فقط ولا تُرسل لأي خادم. المنصة المصدّرة ملف HTML مستقل. للاستخدام الفعلي بعدة مستخدمين وقاعدة بيانات وصلاحيات نبنيها لك كنظام حقيقي.</p>
   </div>
 </section>
@@ -140,6 +141,8 @@
 <script src="platform-runtime.js"></script>
 <script src="fx.js"></script>
 <script src="i18n.js"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
 <script src="circle.js"></script>
 <script src="studio.js"></script>
 </body>

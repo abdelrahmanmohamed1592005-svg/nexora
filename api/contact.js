@@ -2,6 +2,7 @@
 // Delivery (set at least one in Vercel -> Settings -> Environment Variables):
 //   RESEND_API_KEY + CONTACT_TO   -> email via Resend (optional CONTACT_FROM, must be a verified sender)
 //   CONTACT_WEBHOOK_URL           -> JSON POST (Google Apps Script, Zapier, Make, Slack/Discord-compatible, etc.)
+//   SUPABASE_URL + SUPABASE_SERVICE_KEY -> store every submission in the `leads` table (see db/schema.sql)
 // Nothing is stored by this function and no secret reaches the browser.
 'use strict';
 
@@ -53,25 +54,42 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'invalid' });
 
   const key = process.env.RESEND_API_KEY, to = process.env.CONTACT_TO, hook = process.env.CONTACT_WEBHOOK_URL;
-  if (!(key && to) && !hook) return res.status(200).json({ ok: false, error: 'not_configured' });
+  const dbUrl = (process.env.SUPABASE_URL || '').replace(/\/$/, ''), dbKey = process.env.SUPABASE_SERVICE_KEY;
+  const useDb = !!(dbUrl && dbKey), useMail = !!(key && to);
+  if (!useDb && !useMail && !hook) return res.status(200).json({ ok: false, error: 'not_configured' });
 
   const subject = '[Nexora] ' + ({ contact: 'رسالة تواصل', register: 'تسجيل جديد', newsletter: 'اشتراك نشرة' }[type]) + (d.name && d.name !== '-' ? ' - ' + d.name : '');
   const rows = [['النوع', type], ['الاسم', d.name], ['البريد', d.email], ['الهاتف', d.phone], ['الموضوع', d.topic], ['البرنامج/الزر', d.intent], ['الرسالة', d.message]].filter(r => r[1]);
   try {
     let ok = false;
-    if (key && to) {
-      const r = await post('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-        body: JSON.stringify({
-          from: process.env.CONTACT_FROM || 'Nexora <onboarding@resend.dev>',
-          to: to.split(',').map(s => s.trim()).filter(Boolean),
-          reply_to: d.email, subject,
-          html: '<div dir="rtl" style="font-family:sans-serif"><table cellpadding="6">' + rows.map(r => '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]).replace(/\n/g, '<br>') + '</td></tr>').join('') + '</table></div>'
-        })
-      });
-      ok = r.ok;
+    // 1) Database (source of truth): service key stays on the server, never reaches the browser.
+    if (useDb) {
+      try {
+        const r = await post(dbUrl + '/rest/v1/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: dbKey, Authorization: 'Bearer ' + dbKey, Prefer: 'return=minimal' },
+          body: JSON.stringify({ kind: type, name: d.name, email: d.email, phone: d.phone, topic: d.topic, intent: d.intent, message: d.message })
+        });
+        ok = r.ok || ok;
+      } catch (e) { /* fall through to email/webhook */ }
     }
+    // 2) Email notification (also acts as a fallback if the database call failed).
+    if (useMail) {
+      try {
+        const r = await post('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+          body: JSON.stringify({
+            from: process.env.CONTACT_FROM || 'Nexora <onboarding@resend.dev>',
+            to: to.split(',').map(s => s.trim()).filter(Boolean),
+            reply_to: d.email, subject,
+            html: '<div dir="rtl" style="font-family:sans-serif"><table cellpadding="6">' + rows.map(r => '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]).replace(/\n/g, '<br>') + '</td></tr>').join('') + '</table></div>'
+          })
+        });
+        ok = r.ok || ok;
+      } catch (e) { /* ignore */ }
+    }
+    // 3) Webhook only if nothing else worked.
     if (!ok && hook) {
       const r = await post(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ subject, text: subject + '\n' + rows.map(r => r[0] + ': ' + r[1]).join('\n'), at: new Date().toISOString() }, d)) });
       ok = r.ok;

@@ -17,10 +17,13 @@ function NxApp(root, cfg) {
     volunteers:{i:'🙌',n:'المتطوعون',f:[['الاسم','text'],['المجال','text'],['الساعات','number']],hours:2,seed:[['متطوع (1)','توزيع',12],['متطوع (2)','تصميم',8],['متطوع (3)','دعم تقني',20]]}
   };
   var KEY = 'nx:' + (cfg.id || 'demo');
-  var S = { view: 'dash', q: '', data: {}, dark: false };
-  try { S.data = JSON.parse(localStorage.getItem(KEY) || '{}'); S.dark = localStorage.getItem(KEY + ':dark') === '1'; } catch (e) {}
+  var S = { view: 'dash', q: '', data: {}, ids: {}, dark: false, loading: false, msg: '' };
+  var store = cfg.store || null;   // optional remote store (cloud mode): {load, add, del}
+  try { if (!store) S.data = JSON.parse(localStorage.getItem(KEY) || '{}'); S.dark = localStorage.getItem(KEY + ':dark') === '1'; } catch (e) {}
   var mods = (cfg.modules || []).filter(function (m) { return LIB[m.key]; });
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S.data)); localStorage.setItem(KEY + ':dark', S.dark ? '1' : '0'); } catch (e) {} }
+  function save() { try { if (!store) localStorage.setItem(KEY, JSON.stringify(S.data)); localStorage.setItem(KEY + ':dark', S.dark ? '1' : '0'); } catch (e) {} }
+  function fail(e) { S.msg = 'تعذّر الحفظ في قاعدة البيانات: ' + (e && e.message ? e.message : ''); render(); }
+  function ids(k) { return S.ids[k] || (S.ids[k] = []); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rows(k) { return S.data[k] || (S.data[k] = []); }
   function today(off) { var d = new Date(); d.setDate(d.getDate() + (+off || 0)); return d.toISOString().slice(0, 10); }
@@ -49,7 +52,7 @@ function NxApp(root, cfg) {
     }).join('') + '</svg>';
   }
   function dash() {
-    return '<h2>لوحة التحكم</h2><div class="nx-kpis">' + kpis().map(function (k) { return '<div class="nx-k"><span>' + k[0] + '</span><b>' + esc(k[2]) + '</b><small>' + esc(k[1]) + (k[3] ? ' · ' + esc(k[3]) : '') + '</small></div>'; }).join('') + '</div><div class="nx-card">' + chart() + '</div>' +
+    return '<h2>لوحة التحكم</h2>' + (store ? '<div class="nx-cloud">☁️ متصل بقاعدة البيانات</div>' : '') + '<div class="nx-kpis">' + kpis().map(function (k) { return '<div class="nx-k"><span>' + k[0] + '</span><b>' + esc(k[2]) + '</b><small>' + esc(k[1]) + (k[3] ? ' · ' + esc(k[3]) : '') + '</small></div>'; }).join('') + '</div><div class="nx-card">' + chart() + '</div>' +
       '<div class="nx-card"><b>ابدأ</b><p>استخدم القائمة لإضافة سجلات حقيقية، أو حمّل بيانات تجريبية لمشاهدة المنصة وهي تعمل. البيانات تُحفظ في متصفحك فقط.</p><button class="nx-btn" data-a="seed">تحميل بيانات تجريبية</button> <button class="nx-btn nx-o" data-a="reset">مسح كل البيانات</button></div>';
   }
   function view(k) {
@@ -85,31 +88,46 @@ function NxApp(root, cfg) {
       '.nx-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;align-items:end;background:var(--c);border:1px solid var(--b);border-radius:12px;padding:.8rem;margin-bottom:.8rem}.nx-form label{display:grid;gap:.2rem;font-size:.82rem;color:var(--m);font-weight:700}' +
       '.nx input,.nx select{font:inherit;padding:.5rem .6rem;border:1px solid var(--b);border-radius:9px;background:var(--bg);color:var(--t);min-width:0}.nx-bar{display:flex;gap:.6rem;align-items:center;margin-bottom:.6rem;flex-wrap:wrap}.nx-bar .nx-q{flex:1;min-width:140px}.nx-bar span{color:var(--m);font-size:.85rem}' +
       '.nx-wrap{overflow:auto;background:var(--c);border:1px solid var(--b);border-radius:12px}.nx table{width:100%;border-collapse:collapse;font-size:.92rem}.nx th{background:var(--bg);color:var(--m);font-size:.8rem;text-align:right;padding:.6rem .8rem}.nx td{padding:.6rem .8rem;border-top:1px solid var(--b)}.nx tr.low td{background:rgba(224,60,60,.1)}.nx-empty{text-align:center;color:var(--m)}.nx-x{all:unset;cursor:pointer;color:#c62828;padding:.2rem .5rem;border-radius:6px}.nx-x:hover{background:rgba(198,40,40,.12)}' +
-      '.nx .foot{margin-top:auto;font-size:.72rem;color:var(--m);padding:.6rem}.nx .tg{all:unset;cursor:pointer;padding:.5rem .8rem;color:var(--m);font-weight:700}' +
+      '.nx-cloud{color:var(--a);font-weight:700;margin-bottom:.8rem}.nx-err{background:rgba(198,40,40,.12);color:#c62828;border-radius:10px;padding:.6rem .9rem;margin-bottom:.8rem;font-weight:700}.nx .foot{margin-top:auto;font-size:.72rem;color:var(--m);padding:.6rem}.nx .tg{all:unset;cursor:pointer;padding:.5rem .8rem;color:var(--m);font-weight:700}' +
       '@media(max-width:700px){.nx{grid-template-columns:1fr}.nx aside{flex-direction:row;overflow:auto}.nx .brand{padding:.2rem}.nx .foot{display:none}}';
+  }
+  function put(k, row) {   // add a row locally (and remotely when a store is present)
+    rows(k).unshift(row); ids(k).unshift(null);
+    if (!store) { save(); render(); return Promise.resolve(); }
+    render();
+    return store.add(k, row).then(function (id) { var i = rows(k).indexOf(row); if (i > -1) ids(k)[i] = id; }, function (e) { var i = rows(k).indexOf(row); if (i > -1) { rows(k).splice(i, 1); ids(k).splice(i, 1); } fail(e); });
+  }
+  function drop(k, i) {
+    if (!store) { rows(k).splice(i, 1); ids(k).splice(i, 1); save(); render(); return Promise.resolve(); }
+    var id = ids(k)[i]; if (!id) return Promise.resolve();
+    return store.del(k, id).then(function () { var j = ids(k).indexOf(id); if (j > -1) { rows(k).splice(j, 1); ids(k).splice(j, 1); } S.msg = ''; render(); }, fail);
   }
   function render() {
     root.innerHTML = '<style>' + css() + '</style><div class="nx' + (S.dark ? ' d' : '') + '"><aside><div class="brand"><i>' + esc(cfg.icon || '🏢') + '</i><span>' + esc(cfg.name || 'منصتي') + '</span></div>' +
       '<button class="nv' + (S.view === 'dash' ? ' on' : '') + '" data-v="dash">📊 لوحة التحكم</button>' +
       mods.map(function (m) { return '<button class="nv' + (S.view === m.key ? ' on' : '') + '" data-v="' + m.key + '">' + LIB[m.key].i + ' ' + esc(label(m)) + '</button>'; }).join('') +
-      '<button class="tg" data-a="dark">' + (S.dark ? '☀️ فاتح' : '🌙 داكن') + '</button><div class="foot">مبنيّة بواسطة Nexora Platform Studio</div></aside><main>' + (S.view === 'dash' ? dash() : view(S.view)) + '</main></div>';
+      '<button class="tg" data-a="dark">' + (S.dark ? '☀️ فاتح' : '🌙 داكن') + '</button><div class="foot">مبنيّة بواسطة Nexora Platform Studio</div></aside><main>' + (S.msg ? '<div class="nx-err">' + esc(S.msg) + '</div>' : '') + (S.loading ? '<p class="nx-cloud">جارٍ التحميل من قاعدة البيانات...</p>' : (S.view === 'dash' ? dash() : view(S.view))) + '</main></div>';
   }
   root.onclick = function (e) {
     var t = e.target.closest('[data-v],[data-a],[data-del]'); if (!t) return;
     if (t.dataset.v) { S.view = t.dataset.v; S.q = ''; render(); }
-    else if (t.dataset.del) { rows(t.dataset.del).splice(+t.dataset.i, 1); save(); render(); }
+    else if (t.dataset.del) { drop(t.dataset.del, +t.dataset.i); }
     else if (t.dataset.a === 'dark') { S.dark = !S.dark; save(); render(); }
     else if (t.dataset.a === 'csv') csv(t.dataset.k);
-    else if (t.dataset.a === 'reset') { if (confirm('مسح كل بيانات هذه المنصة من متصفحك؟')) { S.data = {}; save(); render(); } }
-    else if (t.dataset.a === 'seed') { mods.forEach(function (m) { var L = LIB[m.key]; if (!rows(m.key).length) L.seed.forEach(function (s) { rows(m.key).push(s.map(function (v, j) { var ty = L.f[j][1]; return ty === 'date' ? today(String(v).replace('+', '')) : v; })); }); }); save(); render(); }
+    else if (t.dataset.a === 'reset') { if (confirm(store ? 'حذف كل سجلات هذه المنصة من قاعدة البيانات؟' : 'مسح كل بيانات هذه المنصة من متصفحك؟')) { if (!store) { S.data = {}; S.ids = {}; save(); render(); } else { var all = []; mods.forEach(function (m) { rows(m.key).forEach(function (x, i) { all.push([m.key, ids(m.key)[i]]); }); }); all.reduce(function (p, a) { return p.then(function () { return a[1] ? store.del(a[0], a[1]) : null; }); }, Promise.resolve()).then(function () { S.data = {}; S.ids = {}; render(); }, fail); } } }
+    else if (t.dataset.a === 'seed') { var chain = Promise.resolve(); mods.forEach(function (m) { var L = LIB[m.key]; if (!rows(m.key).length) L.seed.slice().reverse().forEach(function (s) { var row = s.map(function (v, j) { var ty = L.f[j][1]; return ty === 'date' ? today(String(v).replace('+', '')) : v; }); chain = chain.then(function () { return put(m.key, row); }); }); }); }
   };
   root.onsubmit = function (e) {
     var f = e.target.closest('[data-add]'); if (!f) return; e.preventDefault();
     var k = f.dataset.add, L = LIB[k], r = L.f.map(function (fd, j) { var v = f.elements['f' + j].value; return fd[1] === 'money' || fd[1] === 'number' ? num(v) : v.trim().slice(0, 120); });
     if (!String(r[0]).trim() && L.f[0][1] === 'text') return;
-    rows(k).unshift(r); save(); render();
+    put(k, r);
   };
   root.oninput = function (e) { if (e.target.classList.contains('nx-q')) { S.q = e.target.value; var pos = e.target.selectionStart; render(); var q = root.querySelector('.nx-q'); if (q) { q.focus(); q.setSelectionRange(pos, pos); } } };
-  render();
+  if (store) {
+    S.loading = true; render();
+    Promise.all(mods.map(function (m) { return store.load(m.key).then(function (rs) { S.data[m.key] = rs.map(function (x) { return x.r; }); S.ids[m.key] = rs.map(function (x) { return x.id; }); }); }))
+      .then(function () { S.loading = false; render(); }, function (e) { S.loading = false; fail(e); });
+  } else render();
   return { rerender: render };
 }

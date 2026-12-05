@@ -9,6 +9,7 @@
   function tr(s) {
     var k = norm(s), v = look(k), m;
     if (v != null) return v;
+    if ((m = k.match(/^([\d,٬٫.]+) ج\.م$/))) return m[1] + ' EGP';
     if ((m = k.match(/^النتيجة: (\d+) من (\d+)$/))) return 'Score: ' + m[1] + ' of ' + m[2];
     if ((m = k.match(/^رسالة (\d+) من (\d+)$/))) return 'Message ' + m[1] + ' of ' + m[2];
     if ((m = k.match(/^(\d+) من (\d+)$/))) return m[1] + ' of ' + m[2];

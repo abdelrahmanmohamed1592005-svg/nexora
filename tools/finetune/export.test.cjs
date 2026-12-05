@@ -1,0 +1,15 @@
+const { examples } = require('./export-dataset.cjs'); const { _internals: I } = require('../../api/ai.js');
+let ok = 0, bad = 0; const T = (n, c) => { c ? ok++ : bad++; console.log((c ? 'PASS ' : 'FAIL ') + n); };
+const course = { id: 'c', title: 'Cyber Safety Basics', summary: 'A short practical course on staying safe online, step by step.', level: 'beginner', lang: 'en', objectives: ['Spot phishing', 'Strong passwords', 'Turn on 2FA'] };
+const mk = (i) => ({ id: 'l' + i, idx: i, title: 'Lesson ' + i, objectives: ['Understand part ' + i], content_md: '# Lesson ' + i + '\n' + 'Explanation text. '.repeat(30), quiz: [1, 2, 3].map((n) => ({ q: 'Question ' + n + '?', options: ['a' + n, 'b' + n, 'c' + n, 'd' + n] })) });
+const lessons = [mk(1), mk(2), mk(3)]; const keys = {}; lessons.forEach((l) => { keys[l.id] = { lesson_id: l.id, answers: [0, 1, 2], explanations: ['Because of reason one', 'Because of reason two', 'Because of reason three'] }; });
+let ex = examples(course, lessons, keys);
+T('1 outline + 3 lesson examples', ex.length === 4);
+T('chat format: system, user, assistant', ex.every((e) => e.messages.map((m) => m.role).join() === 'system,user,assistant'));
+T('assistant output re-validates against the gateway schema', ex.every((e) => { const o = JSON.parse(e.messages[2].content); try { I.validate(o, o.lessons ? I.SCHEMAS.course_outline : I.SCHEMAS.lesson); return true; } catch (x) { return false; } }));
+T('answers restored from the (private) key table', JSON.parse(ex[1].messages[2].content).quiz.map((q) => q.answer).join() === '0,1,2');
+T('system prompt identical to the live gateway', ex[0].messages[0].content === I.SYSTEM('en'));
+const broken = { ...lessons[0], quiz: [{ q: 'x', options: ['same', 'same', 'x', 'y'] }, ...lessons[0].quiz.slice(0, 2)] };
+T('bad data (duplicate options) is dropped, not trained on', examples(course, [broken], { l1: keys.l1 }).filter((e) => e.messages[1].content.includes('Write lesson')).length === 0);
+T('lessons missing an answer key are skipped', examples(course, lessons, {}).length === 1);
+console.log(`\n${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
