@@ -54,7 +54,7 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'invalid' });
 
   const key = process.env.RESEND_API_KEY, to = process.env.CONTACT_TO, hook = process.env.CONTACT_WEBHOOK_URL;
-  const dbUrl = (process.env.SUPABASE_URL || '').replace(/\/$/, ''), dbKey = process.env.SUPABASE_SERVICE_KEY;
+  const dbUrl = (process.env.SUPABASE_URL || '').trim().replace(/\/(rest|auth)\/v1.*$/, '').replace(/\/+$/, ''), dbKey = process.env.SUPABASE_SERVICE_KEY;
   const useDb = !!(dbUrl && dbKey), useMail = !!(key && to);
   if (!useDb && !useMail && !hook) return res.status(200).json({ ok: false, error: 'not_configured' });
 
@@ -67,7 +67,7 @@ module.exports = async function handler(req, res) {
       try {
         const r = await post(dbUrl + '/rest/v1/leads', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', apikey: dbKey, Authorization: 'Bearer ' + dbKey, Prefer: 'return=minimal' },
+          headers: Object.assign({ 'Content-Type': 'application/json', apikey: dbKey, Prefer: 'return=minimal' }, /^eyJ/.test(dbKey) ? { Authorization: 'Bearer ' + dbKey } : {}),   // new-style secret keys (sb_secret_...) use apikey only
           body: JSON.stringify({ kind: type, name: d.name, email: d.email, phone: d.phone, topic: d.topic, intent: d.intent, message: d.message })
         });
         ok = r.ok || ok;

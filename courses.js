@@ -161,7 +161,7 @@
   }
   function aiErr(r) {
     var m = { no_provider: 'لم يُضبط أي مزوّد ذكاء اصطناعي على الخادم (ANTHROPIC_API_KEY أو GEMINI_API_KEY أو OPENAI_*).', unauthorized: 'سجّل الدخول أولًا.', not_allowed: 'حسابك غير مسموح له بالتوليد (AI_ALLOWED_EMAILS).', rate: 'طلبات كثيرة، انتظر دقيقة.', ai_failed: 'فشلت كل المزوّدات: ' + (r.tried || []).join(' | '), auth_not_configured: 'ضبط SUPABASE_URL وSUPABASE_ANON_KEY على الخادم.' };
-    return m[r.error] || ('تعذّر التوليد (' + (r.error || r._status) + ')');
+    return (m[r.error] || ('تعذّر التوليد (' + (r.error || r._status) + ')')) + (r.why ? ' [' + r.why + ']' : '');
   }
   function outlineUI() {
     var o = S.outline;

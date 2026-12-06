@@ -188,12 +188,12 @@ function limited(uid) {
   arr.push(now); hits.set(uid, arr); if (hits.size > 5000) hits.clear(); return false;
 }
 async function whoami(token) {
-  const url = (process.env.SUPABASE_URL || '').replace(/\/$/, ''), anon = process.env.SUPABASE_ANON_KEY;
+  const url = (process.env.SUPABASE_URL || '').trim().replace(/\/(rest|auth)\/v1.*$/, '').replace(/\/+$/, ''), anon = (process.env.SUPABASE_ANON_KEY || '').trim();
   if (!url || !anon) return { error: 'auth_not_configured' };
   if (!token) return { error: 'unauthorized' };
   try {
     const r = await fetch(url + '/auth/v1/user', { headers: { apikey: anon, Authorization: 'Bearer ' + token } });
-    if (!r.ok) return { error: 'unauthorized' };
+    if (!r.ok) return { error: 'unauthorized', why: r.status };   // why = HTTP status from Supabase (a number only, safe to show)
     const u = await r.json(); return u && u.id ? { id: u.id, email: String(u.email || '').toLowerCase() } : { error: 'unauthorized' };
   } catch (e) { return { error: 'auth_unreachable' }; }
 }
@@ -217,7 +217,7 @@ module.exports = async function handler(req, res) {
   if (!configured(order)) return res.status(200).json({ ok: false, error: 'no_provider' });
   const auth = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   const me = await whoami(auth);
-  if (me.error) return res.status(me.error === 'unauthorized' ? 401 : 503).json({ ok: false, error: me.error });
+  if (me.error) return res.status(me.error === 'unauthorized' ? 401 : 503).json({ ok: false, error: me.error, why: me.why });
   const allow = (process.env.AI_ALLOWED_EMAILS || '').toLowerCase().split(',').map((s) => s.trim()).filter(Boolean);
   if (allow.length && !allow.includes(me.email)) return res.status(403).json({ ok: false, error: 'not_allowed' });
   if (limited(me.id)) return res.status(429).json({ ok: false, error: 'rate' });

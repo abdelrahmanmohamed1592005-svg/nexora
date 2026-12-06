@@ -8,7 +8,9 @@
   function configured() { return !!(C.supabaseUrl && C.anonKey); }
   function H(extra, auth) {
     var h = { apikey: C.anonKey, 'Content-Type': 'application/json' };
-    h.Authorization = 'Bearer ' + ((auth !== false && sess && sess.access_token) || C.anonKey);
+    // Legacy anon keys are JWTs (eyJ...) and may be sent as Bearer. New-style publishable keys (sb_publishable_...) go in `apikey` only.
+    var bearer = (auth !== false && sess && sess.access_token) || (/^eyJ/.test(C.anonKey) ? C.anonKey : '');
+    if (bearer) h.Authorization = 'Bearer ' + bearer;
     for (var k in extra) h[k] = extra[k];
     return h;
   }
