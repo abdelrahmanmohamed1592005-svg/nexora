@@ -116,8 +116,8 @@ async function anthropicProvider({ system, user, schema, maxTokens }) {
   if (r.stop_reason === 'max_tokens') throw new Error('output truncated');
   return { text: r.content.filter((b) => b.type === 'text').map((b) => b.text).join(''), model: r.model || model };
 }
-async function postJson(url, headers, body) {
-  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), parseInt(process.env.AI_TIMEOUT_MS, 10) || 50000);
+async function postJson(url, headers, body, ms) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms || parseInt(process.env.AI_TIMEOUT_MS, 10) || 50000);
   try {
     const r = await fetch(url, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(body), signal: ctl.signal });
     let j = null; try { j = await r.json(); } catch (e) { /* non-JSON error body */ }
@@ -127,15 +127,23 @@ async function postJson(url, headers, body) {
 }
 async function geminiProvider({ system, user, maxTokens }) {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-  const j = await postJson('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', { 'x-goog-api-key': key }, {
-    systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
-    generationConfig: { temperature: 0.4, maxOutputTokens: maxTokens, responseMimeType: 'application/json' }
-  });
-  const c = j && j.candidates && j.candidates[0];
-  const text = c && c.content && c.content.parts ? c.content.parts.map((p) => p.text || '').join('') : '';
-  if (!text) throw new Error('empty answer');
-  return { text, model };
+  // GEMINI_MODEL may list several models, comma separated: they are tried in order when one is overloaded (503/429) or slow.
+  const models = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').split(',').map((m) => m.trim()).filter(Boolean);
+  const budget = parseInt(process.env.AI_TIMEOUT_MS, 10) || 50000, each = Math.max(8000, Math.floor(budget / models.length));
+  const errs = [];
+  for (const model of models) {
+    try {
+      const j = await postJson('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', { 'x-goog-api-key': key }, {
+        systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
+        generationConfig: { temperature: 0.4, maxOutputTokens: maxTokens, responseMimeType: 'application/json' }
+      }, each);
+      const c = j && j.candidates && j.candidates[0];
+      const text = c && c.content && c.content.parts ? c.content.parts.map((p) => p.text || '').join('') : '';
+      if (!text) throw new Error('empty answer');
+      return { text, model };
+    } catch (e) { errs.push(model + ': ' + (e && e.message || e)); }
+  }
+  throw new Error(errs.join(' | '));
 }
 async function openaiProvider({ system, user, maxTokens }) {
   const base = (process.env.OPENAI_BASE_URL || '').replace(/\/$/, ''), key = process.env.OPENAI_API_KEY, model = process.env.OPENAI_MODEL;
